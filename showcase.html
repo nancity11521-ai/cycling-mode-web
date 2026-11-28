@@ -58,26 +58,32 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15.5px;
       color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .brand-dot {
       width: 10px;
       height: 10px;
       border-radius: 50%;
       background: linear-gradient(135deg, #ff5a2f, #f59e0b);
+      flex-shrink: 0;
     }
     .nav-links {
       display: flex;
-      gap: 20px;
-      font-size: 13.5px;
+      gap: 16px;
+      font-size: 13px;
+      flex-wrap: nowrap;
     }
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .nav-links a:hover { color: var(--accent); }
     .nav-cta {
@@ -89,8 +95,9 @@
       font-size: 13px;
       font-weight: 700;
       white-space: nowrap;
+      flex-shrink: 0;
     }
-    @media (max-width: 780px) { .nav-links { display: none; } }
+    @media (max-width: 960px) { .nav-links { display: none; } }
 
     /* Full-Screen Slide */
     .slide {
@@ -578,16 +585,14 @@
 <body>
   <nav class="nav">
     <div class="nav-inner">
-      <div class="brand"><span class="brand-dot"></span>Cycling Mode · 阳光户外骑行方案</div>
+      <div class="brand"><span class="brand-dot"></span>Cycling Mode · 户外骑行</div>
       <div class="nav-links">
         <a href="#f1">专属桌面</a>
         <a href="#app-tracker">骑行码表</a>
-        <a href="#app-map">地图轨迹</a>
-        <a href="#app-watermark">水印记录</a>
-        <a href="#app-poster">分享海报</a>
+        <a href="#app-map">轨迹与海报</a>
         <a href="#f2">小部件</a>
-        <a href="#app-customize">小部件/应用切换</a>
-        <a href="#f3">雨盾模式</a>
+        <a href="#app-customize">自定义切换</a>
+        <a href="#f3">雨盾与双闪</a>
         <a href="#pricing">API 费用</a>
       </div>
       <a class="nav-cta" href="index.html">体验 1:1 交互原型 →</a>
