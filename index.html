@@ -135,31 +135,33 @@
       position: relative;
       display: flex;
       align-items: center;
+      margin-left: 56px;
     }
     .side-key {
       position: absolute;
-      right: -8px;
-      top: 195px;
+      left: -8px;
+      top: 215px;
       width: 10px;
       height: 66px;
       background: linear-gradient(180deg, #ff6a4d, #d9381e);
-      border-radius: 0 6px 6px 0;
+      border-radius: 6px 0 0 6px;
       border: none;
       cursor: pointer;
       box-shadow: 0 0 12px rgba(255, 77, 46, 0.45);
       transition: transform 0.12s;
     }
     .side-key:active, .side-key.holding {
-      transform: translateX(-2px);
+      transform: translateX(2px);
       box-shadow: 0 0 22px rgba(255, 190, 11, 0.9);
       background: linear-gradient(180deg, #ffd000, #ff4d2e);
     }
     .side-key-label {
       position: absolute;
-      right: -116px;
-      top: 214px;
+      left: -86px;
+      top: 234px;
       font-size: 11px;
-      color: #ff7a63;
+      font-weight: 700;
+      color: #c2410c;
       background: rgba(255, 77, 46, 0.12);
       border: 1px solid rgba(255, 77, 46, 0.35);
       padding: 4px 8px;
@@ -1133,9 +1135,9 @@
   <aside class="side-panel">
     <span class="side-badge">☀️ 户外阳光骑行 1:1 交互原型</span>
     <h1>骑行专属桌面 & 内置骑行模块</h1>
-    <p>完全在浏览器中运行的 1:1 交互原型，你可以直接点击屏幕内的各个卡片、App 图标与机身右侧橙色实体快捷键体验完整流程。</p>
+    <p>完全在浏览器中运行的 1:1 交互原型，你可以直接点击屏幕内的各个卡片、App 图标与机身左侧中上的橙色智灵键体验完整流程。</p>
     <ul class="tip-list">
-      <li><strong>右侧橙色实体键</strong>：一键进入/退出骑行码表</li>
+      <li><strong>左侧智灵键</strong>：可设置一键进入骑行模式 / 码表，长按 1 秒退出雨盾模式</li>
       <li><strong>Start cycling 卡片</strong>：开启内置骑行记录（含实时模拟速度、自动暂停、数字车铃、双闪、防误触雨盾模式、驻车警报）</li>
       <li><strong>Google Maps / Komoot / Strava</strong>：点击可体验“多应用悬浮窗”联动效果</li>
       <li><strong>第 2 页 / Cycling 卡片</strong>：查看骑行历史、生成高清海报图片、导出真实 <code>.gpx</code> 文件与离线应急手册</li>
@@ -1145,8 +1147,8 @@
   <main class="phone-stage">
     <div class="rear-flash-aura" id="rearFlashAura" aria-hidden="true"></div>
     <div class="rear-flash-badge hidden" id="rearFlashBadge">💡 后置露营灯 / 闪光灯双闪中</div>
-    <button class="side-key" id="physicalShortcutBtn" title="实体快捷按键：进入骑行码表"></button>
-    <span class="side-key-label">← 实体快捷键</span>
+    <button class="side-key" id="physicalShortcutBtn" title="左侧智灵键：可设置一键进入骑行模式，长按退出雨盾模式"></button>
+    <span class="side-key-label">智灵键 →</span>
 
     <div class="phone-bezel">
       <div class="phone-screen" id="phoneScreen">
@@ -1468,7 +1470,7 @@
         <div class="lock-overlay hidden" id="lockOverlay">
           <div class="lock-banner" id="lockBanner">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ff4d2e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span id="lockBannerText">防误触雨盾模式 · 长按右侧实体键 1 秒解锁 →</span>
+            <span id="lockBannerText">← 长按左侧智灵键 1 秒退出雨盾模式</span>
           </div>
         </div>
 
@@ -2360,7 +2362,7 @@
       const overlay = $("lockOverlay");
       const lockBtn = $("lockBtn");
       const bannerText = $("lockBannerText");
-      const defaultBanner = "防误触雨盾模式 · 长按右侧实体键 1 秒解锁 →";
+      const defaultBanner = "← 长按左侧智灵键 1 秒退出雨盾模式";
       let holdTimer = null;
       let justUnlocked = false;
 
@@ -2369,21 +2371,21 @@
         lockBtn.classList.add("active");
         bannerText.textContent = defaultBanner;
         overlay.classList.remove("hidden");
-        showToast("🛡 已开启防误触雨盾模式（长按右侧实体键解锁）");
+        showToast("🛡 已开启防误触雨盾模式（长按左侧智灵键退出）");
       };
 
       overlay.addEventListener("pointerdown", (e) => {
         e.stopPropagation();
         sideKey.classList.add("holding");
         setTimeout(() => sideKey.classList.remove("holding"), 280);
-        showToast("🛡 防误触雨盾模式中，请长按右侧实体键 1 秒解锁");
+        showToast("🛡 防误触雨盾模式中，请长按左侧智灵键 1 秒退出");
       });
 
       sideKey.addEventListener("pointerdown", () => {
         if (!rideState.touchLocked) return;
         justUnlocked = false;
         sideKey.classList.add("holding");
-        bannerText.textContent = "⏳ 正在长按右侧实体键解锁...";
+        bannerText.textContent = "⏳ 正在长按左侧智灵键退出雨盾模式...";
         holdTimer = setTimeout(() => {
           rideState.touchLocked = false;
           justUnlocked = true;
@@ -2415,7 +2417,7 @@
           return;
         }
         if (wasLocked) {
-          showToast("请长按右侧实体键 1 秒以解除触控屏蔽");
+          showToast("请长按左侧智灵键 1 秒以退出雨盾模式");
           return;
         }
         if ($("trackerView").classList.contains("hidden")) openTracker();
