@@ -169,6 +169,48 @@
       white-space: nowrap;
       pointer-events: none;
     }
+    .power-key {
+      position: absolute;
+      right: -7px;
+      top: 205px;
+      width: 8px;
+      height: 58px;
+      background: linear-gradient(180deg, #475569, #1e293b);
+      border-radius: 0 5px 5px 0;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+      transition: transform 0.12s;
+    }
+    .power-key:active { transform: translateX(-2px); }
+    .power-key-label {
+      position: absolute;
+      right: -82px;
+      top: 221px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .screen-sleep-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 55;
+      background: #05070a;
+      color: #64748b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
 
     .phone-bezel {
       width: 376px;
@@ -1149,9 +1191,15 @@
     <div class="rear-flash-badge hidden" id="rearFlashBadge">💡 后置露营灯 / 闪光灯双闪中</div>
     <button class="side-key" id="physicalShortcutBtn" title="左侧智灵键：可设置一键进入骑行模式，长按退出雨盾模式"></button>
     <span class="side-key-label">智灵键 →</span>
+    <button class="power-key" id="powerKeyBtn" title="电源键：点击息屏 / 亮屏"></button>
+    <span class="power-key-label">← 电源键</span>
 
     <div class="phone-bezel">
       <div class="phone-screen" id="phoneScreen">
+        <div class="screen-sleep-overlay hidden" id="sleepOverlay">
+          <div style="font-size:28px;font-weight:800;color:#cbd5e1;" id="sleepTime">18:09</div>
+          <div>已息屏 · 点击右侧电源键亮屏</div>
+        </div>
         <!-- Sunny Outdoor Wallpaper -->
         <div class="wallpaper">
           <svg viewBox="0 0 360 760" preserveAspectRatio="none" aria-hidden="true">
@@ -2159,6 +2207,18 @@
     document.querySelectorAll("[data-dock]").forEach((btn) => {
       btn.onclick = () => showToast(`打开系统功能：${btn.dataset.dock}`);
     });
+
+    // Power Key: Toggle Screen Sleep / Wake
+    $("powerKeyBtn").onclick = () => {
+      const sleeping = !$("sleepOverlay").classList.contains("hidden");
+      $("sleepTime").textContent = $("statusTime").textContent;
+      $("sleepOverlay").classList.toggle("hidden", sleeping);
+      if (sleeping) showToast("☀️ 已亮屏");
+    };
+    $("sleepOverlay").onclick = () => {
+      $("sleepOverlay").classList.add("hidden");
+      showToast("☀️ 已亮屏");
+    };
 
     // Built-in Cycling Tracker Logic
     function openTracker() { $("trackerView").classList.remove("hidden"); syncStatusBar(); }
