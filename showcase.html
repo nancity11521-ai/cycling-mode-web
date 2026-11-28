@@ -1224,13 +1224,6 @@
           </ul>
         </div>
       </div>
-
-      <div class="cost-note">
-        <h4>💡 总结：如何在「不向用户收费」的前提下控制 API 成本？</h4>
-        <p>1. <strong>跳转外部地图 vs 内置地图卡片</strong>：桌面图标点击拉起 Google Maps / Komoot / Strava 走系统 Intent，<strong>不消耗开发者的 Google Maps API 额度</strong>；仅在「Cycling 轨迹详情页」内置渲染地图时才触发地图瓦片或 SDK 计费。<br>
-        2. <strong>本地缓存 + 离线优先</strong>：骑行轨迹在端侧本地存储与绘制，天气数据做 1~2 小时本地缓存，仅在用户主动查看或进入桌面时低频刷新。<br>
-        3. <strong>开源地图替代方案</strong>：若希望彻底免除 Google Maps / 高德商业授权与按量计费压力，轨迹详情页可切换为 <strong>OpenStreetMap + MapLibre</strong> 矢量地图，实现全链路零 API 账单运行。</p>
-      </div>
     </div>
   </section>
 
