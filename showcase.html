@@ -791,47 +791,54 @@
           <div class="subpage-sub">点击桌面「Cycling」卡片进入，全屏还原完整骑行路线</div>
           <p class="subpage-desc">顶部保留系统状态栏与「地图轨迹 / 水印记录」双 Tab 切换；中间铺满浅色高颜值街道地图与绿色 GPS 轨迹曲线，底部悬浮白色汇总卡片清晰呈现本次骑行的全部核心指标。</p>
           <ul class="subpage-list">
-            <li>大字展示骑行里程（如 `0.19 公里`）与黄色醒目「分享」按钮</li>
+            <li>大字展示骑行里程（如 <strong>0.19 公里</strong>）与黄色醒目「分享」按钮</li>
             <li>清晰列出骑行模式、耗时、最高速度、平均速度与当天天气</li>
             <li>点击右上角「分享」按钮即可直接生成照片水印海报</li>
           </ul>
         </div>
         <div class="subpage-visual">
           <svg viewBox="0 0 300 600" aria-label="Cycling 地图轨迹子页面大图">
+            <defs>
+              <clipPath id="screenClipMap">
+                <rect x="18" y="18" width="264" height="564" rx="32"/>
+              </clipPath>
+            </defs>
             <rect x="8" y="8" width="284" height="584" rx="40" fill="#181c24"/>
-            <rect x="18" y="18" width="264" height="564" rx="32" fill="#f5f2eb"/>
-            <!-- Top White Header + Status Bar -->
-            <rect x="18" y="18" width="264" height="74" rx="0" fill="#ffffff"/>
-            <text x="36" y="40" fill="#0f172a" font-size="11" font-weight="700">17:52</text>
-            <circle cx="150" cy="36" r="5" fill="#0f172a"/>
-            <text x="232" y="40" fill="#0f172a" font-size="10" font-weight="700">4G</text>
-            <rect x="250" y="30" width="20" height="12" rx="3" fill="#f5c518"/>
-            <text x="260" y="39" text-anchor="middle" fill="#111" font-size="8.5" font-weight="800">41</text>
-            <text x="34" y="76" fill="#0f172a" font-size="15" font-weight="700">‹</text>
-            <text x="115" y="76" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">地图轨迹</text>
-            <rect x="93" y="84" width="44" height="3" rx="1.5" fill="#22c55e"/>
-            <text x="195" y="76" text-anchor="middle" fill="#94a3b8" font-size="12.5" font-weight="600">水印记录</text>
-            <!-- Map Streets & Track -->
-            <rect x="34" y="114" width="84" height="60" rx="6" fill="#ebe7de"/>
-            <rect x="140" y="110" width="110" height="70" rx="8" fill="#ebe7de"/>
-            <path d="M18 190 L282 260 M180 94 L250 340 M40 310 L282 200" stroke="#dfe3e8" stroke-width="14" fill="none"/>
-            <path d="M98 242 C122 195, 165 188, 182 212 C198 236, 164 268, 146 250" stroke="#22c55e" stroke-width="5.5" fill="none" stroke-linecap="round"/>
-            <circle cx="176" cy="204" r="10" fill="rgba(34,197,94,0.24)"/>
-            <circle cx="176" cy="204" r="5" fill="#22c55e" stroke="#fff" stroke-width="2"/>
-            <!-- Bottom Floating White Card -->
-            <rect x="30" y="370" width="240" height="196" rx="18" fill="#ffffff" filter="drop-shadow(0 8px 20px rgba(0,0,0,0.1))"/>
-            <text x="46" y="410" fill="#0f172a" font-size="30" font-weight="900">0.19 <tspan font-size="11" fill="#64748b" font-weight="500">公里</tspan></text>
-            <rect x="204" y="388" width="52" height="24" rx="12" fill="#fde047"/>
-            <text x="230" y="404" text-anchor="middle" fill="#111" font-size="10.5" font-weight="700">分享</text>
-            <text x="46" y="438" fill="#1e293b" font-size="11.5" font-weight="600">🚴 骑行模式  00:29</text>
-            <rect x="46" y="454" width="98" height="52" rx="10" fill="#f3f4f6"/>
-            <text x="95" y="473" text-anchor="middle" fill="#9ca3af" font-size="9.5">最高速度</text>
-            <text x="95" y="494" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="800">31.4 km/h</text>
-            <rect x="156" y="454" width="98" height="52" rx="10" fill="#f3f4f6"/>
-            <text x="205" y="473" text-anchor="middle" fill="#9ca3af" font-size="9.5">平均速度</text>
-            <text x="205" y="494" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="800">23.6 km/h</text>
-            <text x="46" y="544" fill="#9ca3af" font-size="10">2026年11月28日 11:25</text>
-            <text x="254" y="544" text-anchor="end" fill="#64748b" font-size="10">⛅ 晴 26°</text>
+            <g clip-path="url(#screenClipMap)">
+              <rect x="18" y="18" width="264" height="564" fill="#f5f2eb"/>
+              <!-- Top White Header + Status Bar -->
+              <rect x="18" y="18" width="264" height="74" fill="#ffffff"/>
+              <text x="36" y="40" fill="#0f172a" font-size="11" font-weight="700">17:52</text>
+              <circle cx="150" cy="36" r="5" fill="#0f172a"/>
+              <text x="232" y="40" fill="#0f172a" font-size="10" font-weight="700">4G</text>
+              <rect x="250" y="30" width="20" height="12" rx="3" fill="#f5c518"/>
+              <text x="260" y="39" text-anchor="middle" fill="#111" font-size="8.5" font-weight="800">41</text>
+              <text x="34" y="76" fill="#0f172a" font-size="15" font-weight="700">‹</text>
+              <text x="115" y="76" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">地图轨迹</text>
+              <rect x="93" y="84" width="44" height="3" rx="1.5" fill="#22c55e"/>
+              <text x="195" y="76" text-anchor="middle" fill="#94a3b8" font-size="12.5" font-weight="600">水印记录</text>
+              <!-- Map Streets & Track -->
+              <rect x="34" y="114" width="84" height="60" rx="6" fill="#ebe7de"/>
+              <rect x="140" y="110" width="110" height="70" rx="8" fill="#ebe7de"/>
+              <path d="M18 190 L282 260 M180 94 L250 340 M40 310 L282 200" stroke="#dfe3e8" stroke-width="14" fill="none"/>
+              <path d="M98 242 C122 195, 165 188, 182 212 C198 236, 164 268, 146 250" stroke="#22c55e" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+              <circle cx="176" cy="204" r="10" fill="rgba(34,197,94,0.24)"/>
+              <circle cx="176" cy="204" r="5" fill="#22c55e" stroke="#fff" stroke-width="2"/>
+              <!-- Bottom Floating White Card -->
+              <rect x="30" y="370" width="240" height="196" rx="18" fill="#ffffff" filter="drop-shadow(0 8px 20px rgba(0,0,0,0.1))"/>
+              <text x="46" y="410" fill="#0f172a" font-size="30" font-weight="900">0.19 <tspan font-size="11" fill="#64748b" font-weight="500">公里</tspan></text>
+              <rect x="204" y="388" width="52" height="24" rx="12" fill="#fde047"/>
+              <text x="230" y="404" text-anchor="middle" fill="#111" font-size="10.5" font-weight="700">分享</text>
+              <text x="46" y="438" fill="#1e293b" font-size="11.5" font-weight="600">🚴 骑行模式  00:29</text>
+              <rect x="46" y="454" width="98" height="52" rx="10" fill="#f3f4f6"/>
+              <text x="95" y="473" text-anchor="middle" fill="#9ca3af" font-size="9.5">最高速度</text>
+              <text x="95" y="494" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="800">31.4 km/h</text>
+              <rect x="156" y="454" width="98" height="52" rx="10" fill="#f3f4f6"/>
+              <text x="205" y="473" text-anchor="middle" fill="#9ca3af" font-size="9.5">平均速度</text>
+              <text x="205" y="494" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="800">23.6 km/h</text>
+              <text x="46" y="544" fill="#9ca3af" font-size="10">2026年11月28日 11:25</text>
+              <text x="254" y="544" text-anchor="end" fill="#64748b" font-size="10">⛅ 晴 26°</text>
+            </g>
           </svg>
         </div>
       </div>
@@ -855,46 +862,53 @@
         </div>
         <div class="subpage-visual">
           <svg viewBox="0 0 300 600" aria-label="Cycling 水印记录子页面大图">
+            <defs>
+              <clipPath id="screenClipWm">
+                <rect x="18" y="18" width="264" height="564" rx="32"/>
+              </clipPath>
+            </defs>
             <rect x="8" y="8" width="284" height="584" rx="40" fill="#181c24"/>
-            <rect x="18" y="18" width="264" height="564" rx="32" fill="#f3f4f6"/>
-            <!-- Top White Header + Status Bar -->
-            <rect x="18" y="18" width="264" height="74" fill="#ffffff"/>
-            <text x="36" y="40" fill="#0f172a" font-size="11" font-weight="700">17:52</text>
-            <circle cx="150" cy="36" r="5" fill="#0f172a"/>
-            <text x="232" y="40" fill="#0f172a" font-size="10" font-weight="700">4G</text>
-            <rect x="250" y="30" width="20" height="12" rx="3" fill="#f5c518"/>
-            <text x="260" y="39" text-anchor="middle" fill="#111" font-size="8.5" font-weight="800">41</text>
-            <text x="34" y="76" fill="#0f172a" font-size="15" font-weight="700">‹</text>
-            <text x="115" y="76" text-anchor="middle" fill="#94a3b8" font-size="12.5" font-weight="600">地图轨迹</text>
-            <text x="195" y="76" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">水印记录</text>
-            <rect x="173" y="84" width="44" height="3" rx="1.5" fill="#22c55e"/>
-            <!-- Record Card 1 -->
-            <rect x="30" y="108" width="240" height="110" rx="16" fill="#ffffff"/>
-            <text x="44" y="132" fill="#0f172a" font-size="12.5" font-weight="700">Morning Warmup Ride</text>
-            <text x="256" y="132" text-anchor="end" fill="#6b7280" font-size="10">Today 11:25</text>
-            <text x="44" y="156" fill="#ff5a2f" font-size="12" font-weight="800">0.19 km · 00:29 · 最高 31.4 km/h</text>
-            <rect x="44" y="172" width="104" height="30" rx="8" fill="#fde047"/>
-            <text x="96" y="191" text-anchor="middle" fill="#111827" font-size="10.5" font-weight="700">🖼 生成水印海报</text>
-            <rect x="156" y="172" width="84" height="30" rx="8" fill="#e5e7eb"/>
-            <text x="198" y="191" text-anchor="middle" fill="#111827" font-size="10.5" font-weight="600">⬇ 导出 GPX</text>
-            <!-- Record Card 2 -->
-            <rect x="30" y="232" width="240" height="110" rx="16" fill="#ffffff"/>
-            <text x="44" y="256" fill="#0f172a" font-size="12.5" font-weight="700">Sunset Coastal Loop</text>
-            <text x="256" y="256" text-anchor="end" fill="#6b7280" font-size="10">Yesterday</text>
-            <text x="44" y="280" fill="#ff5a2f" font-size="12" font-weight="800">24.60 km · 58:12 · 最高 36.2 km/h</text>
-            <rect x="44" y="296" width="104" height="30" rx="8" fill="#fde047"/>
-            <text x="96" y="315" text-anchor="middle" fill="#111827" font-size="10.5" font-weight="700">🖼 生成水印海报</text>
-            <rect x="156" y="296" width="84" height="30" rx="8" fill="#e5e7eb"/>
-            <text x="198" y="315" text-anchor="middle" fill="#111827" font-size="10.5" font-weight="600">⬇ 导出 GPX</text>
-            <!-- Record Card 3 -->
-            <rect x="30" y="356" width="240" height="110" rx="16" fill="#ffffff"/>
-            <text x="44" y="380" fill="#0f172a" font-size="12.5" font-weight="700">Greenway Weekend Ride</text>
-            <text x="256" y="380" text-anchor="end" fill="#6b7280" font-size="10">Nov 24</text>
-            <text x="44" y="404" fill="#ff5a2f" font-size="12" font-weight="800">42.18 km · 01:46 · 最高 38.5 km/h</text>
-            <rect x="44" y="420" width="104" height="30" rx="8" fill="#fde047"/>
-            <text x="96" y="439" text-anchor="middle" fill="#111827" font-size="10.5" font-weight="700">🖼 生成水印海报</text>
-            <rect x="156" y="420" width="84" height="30" rx="8" fill="#e5e7eb"/>
-            <text x="198" y="439" text-anchor="middle" fill="#111827" font-size="10.5" font-weight="600">⬇ 导出 GPX</text>
+            <g clip-path="url(#screenClipWm)">
+              <rect x="18" y="18" width="264" height="564" fill="#f3f4f6"/>
+              <!-- Top White Header + Status Bar -->
+              <rect x="18" y="18" width="264" height="74" fill="#ffffff"/>
+              <text x="36" y="40" fill="#0f172a" font-size="11" font-weight="700">17:52</text>
+              <circle cx="150" cy="36" r="5" fill="#0f172a"/>
+              <text x="232" y="40" fill="#0f172a" font-size="10" font-weight="700">4G</text>
+              <rect x="250" y="30" width="20" height="12" rx="3" fill="#f5c518"/>
+              <text x="260" y="39" text-anchor="middle" fill="#111" font-size="8.5" font-weight="800">41</text>
+              <text x="34" y="76" fill="#0f172a" font-size="15" font-weight="700">‹</text>
+              <text x="115" y="76" text-anchor="middle" fill="#94a3b8" font-size="12.5" font-weight="600">地图轨迹</text>
+              <text x="195" y="76" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">水印记录</text>
+              <rect x="173" y="84" width="44" height="3" rx="1.5" fill="#22c55e"/>
+              <!-- Record Card 1 -->
+              <rect x="30" y="108" width="240" height="110" rx="16" fill="#ffffff"/>
+              <text x="44" y="132" fill="#0f172a" font-size="12.5" font-weight="700">Morning Warmup Ride</text>
+              <text x="256" y="132" text-anchor="end" fill="#6b7280" font-size="10">Today 11:25</text>
+              <text x="44" y="156" fill="#ff5a2f" font-size="12" font-weight="800">0.19 km · 00:29 · 最高 31.4 km/h</text>
+              <rect x="44" y="172" width="104" height="30" rx="8" fill="#fde047"/>
+              <text x="96" y="191" text-anchor="middle" fill="#111827" font-size="10.5" font-weight="700">🖼 生成水印海报</text>
+              <rect x="156" y="172" width="84" height="30" rx="8" fill="#e5e7eb"/>
+              <text x="198" y="191" text-anchor="middle" fill="#111827" font-size="10.5" font-weight="600">⬇ 导出 GPX</text>
+              <!-- Record Card 2 -->
+              <rect x="30" y="232" width="240" height="110" rx="16" fill="#ffffff"/>
+              <text x="44" y="256" fill="#0f172a" font-size="12.5" font-weight="700">Sunset Coastal Loop</text>
+              <text x="256" y="256" text-anchor="end" fill="#6b7280" font-size="10">Yesterday</text>
+              <text x="44" y="280" fill="#ff5a2f" font-size="12" font-weight="800">24.60 km · 58:12 · 最高 36.2 km/h</text>
+              <rect x="44" y="296" width="104" height="30" rx="8" fill="#fde047"/>
+              <text x="96" y="315" text-anchor="middle" fill="#111827" font-size="10.5" font-weight="700">🖼 生成水印海报</text>
+              <rect x="156" y="296" width="84" height="30" rx="8" fill="#e5e7eb"/>
+              <text x="198" y="315" text-anchor="middle" fill="#111827" font-size="10.5" font-weight="600">⬇ 导出 GPX</text>
+              <!-- Record Card 3 -->
+              <rect x="30" y="356" width="240" height="110" rx="16" fill="#ffffff"/>
+              <text x="44" y="380" fill="#0f172a" font-size="12.5" font-weight="700">Greenway Weekend Ride</text>
+              <text x="256" y="380" text-anchor="end" fill="#6b7280" font-size="10">Nov 24</text>
+              <text x="44" y="404" fill="#ff5a2f" font-size="12" font-weight="800">42.18 km · 01:46 · 最高 38.5 km/h</text>
+              <rect x="44" y="420" width="104" height="30" rx="8" fill="#fde047"/>
+              <text x="96" y="439" text-anchor="middle" fill="#111827" font-size="10.5" font-weight="700">🖼 生成水印海报</text>
+              <rect x="156" y="420" width="84" height="30" rx="8" fill="#e5e7eb"/>
+              <text x="198" y="439" text-anchor="middle" fill="#111827" font-size="10.5" font-weight="600">⬇ 导出 GPX</text>
+            </g>
           </svg>
         </div>
       </div>
