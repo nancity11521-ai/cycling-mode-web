@@ -107,7 +107,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 44px 24px;
+      padding: 44px 48px;
       border-bottom: 1px solid rgba(15, 23, 42, 0.05);
     }
     .slide-inner {
@@ -249,6 +249,98 @@
       height: auto;
       filter: drop-shadow(0 24px 48px rgba(15, 23, 42, 0.16));
     }
+    /* Pixel-Exact 1:1 Scaled Phone Replica for #f1 */
+    .replica-wrap {
+      width: 286px;
+      height: 593px;
+      position: relative;
+      margin: 0 auto;
+    }
+    .replica-scaler {
+      width: 376px;
+      height: 780px;
+      transform: scale(0.76);
+      transform-origin: top left;
+      position: relative;
+      pointer-events: none;
+    }
+    .replica-side-key {
+      position: absolute;
+      left: -8px;
+      top: 215px;
+      width: 10px;
+      height: 66px;
+      background: linear-gradient(180deg, #ff6a4d, #d9381e);
+      border-radius: 6px 0 0 6px;
+      box-shadow: 0 0 12px rgba(255, 77, 46, 0.45);
+    }
+    .replica-power-key {
+      position: absolute;
+      right: -7px;
+      top: 205px;
+      width: 8px;
+      height: 58px;
+      background: linear-gradient(180deg, #475569, #1e293b);
+      border-radius: 0 5px 5px 0;
+    }
+    .replica-bezel {
+      width: 376px;
+      height: 780px;
+      background: linear-gradient(145deg, #2d313b, #17191f 40%, #101216);
+      border-radius: 44px;
+      padding: 13px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.32), inset 0 0 0 2px rgba(255, 255, 255, 0.08), inset 0 0 0 5px #0b0d11;
+    }
+    .replica-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 33px;
+      overflow: hidden;
+      position: relative;
+      background: #e0f2fe;
+      display: flex;
+      flex-direction: column;
+    }
+    .replica-wallpaper {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(circle at 72% 24%, rgba(254, 240, 138, 0.85), transparent 42%), linear-gradient(180deg, #38bdf8 0%, #93c5fd 30%, #fef9c3 55%, #bbf7d0 78%, #4ade80 100%);
+    }
+    .replica-wallpaper svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; filter: none; }
+    .replica-status {
+      position: relative; z-index: 5; display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 20px 4px; font-size: 12px; font-weight: 600; color: #fff;
+    }
+    .replica-punch { width: 12px; height: 12px; border-radius: 50%; background: #07080a; border: 1px solid rgba(255,255,255,0.12); }
+    .replica-sig { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 10px; }
+    .replica-sig span { width: 2.5px; background: #fff; border-radius: 1px; }
+    .replica-sig span:nth-child(1) { height: 3px; }
+    .replica-sig span:nth-child(2) { height: 5px; }
+    .replica-sig span:nth-child(3) { height: 7.5px; }
+    .replica-sig span:nth-child(4) { height: 10px; opacity: 0.4; }
+    .replica-bat { background: #f5c518; color: #111; padding: 1px 5px; border-radius: 4px; font-weight: 800; font-size: 10px; line-height: 1.2; }
+    .replica-bat-cap { width: 2px; height: 6px; background: rgba(255,255,255,0.65); border-radius: 0 1px 1px 0; margin-left: 1px; }
+    .replica-topbar { position: relative; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; }
+    .replica-pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.84); padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: #0f172a; box-shadow: 0 4px 12px rgba(15,23,42,0.08); }
+    .replica-cbtn { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.84); color: #0f172a; display: grid; place-items: center; box-shadow: 0 4px 12px rgba(15,23,42,0.08); }
+    .replica-cbtn svg { width: 16px; height: 16px; max-width: none; filter: none; }
+    .replica-body { position: relative; z-index: 4; flex: 1; display: flex; flex-direction: column; padding: 0 16px; }
+    .replica-clock { text-align: center; margin: 12px 0 36px; }
+    .replica-time { font-size: 68px; font-weight: 900; letter-spacing: 3px; line-height: 1.45; color: #fff; text-shadow: 0 4px 18px rgba(14,116,144,0.35); }
+    .replica-date { margin-top: 4px; font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.92); text-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+    .replica-bento { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; height: 168px; margin-bottom: 26px; }
+    .replica-card { background: rgba(255,255,255,0.86); border-radius: 20px; border: 1px solid rgba(255,255,255,0.92); padding: 13px; color: #0f172a; box-shadow: 0 8px 24px rgba(15,23,42,0.08); }
+    .replica-apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 10px; margin-bottom: auto; }
+    .replica-app { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .replica-icon { width: 54px; height: 54px; border-radius: 15px; display: grid; place-items: center; box-shadow: 0 6px 14px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.22); overflow: hidden; }
+    .replica-icon svg { width: 34px; height: 34px; max-width: none; filter: none; }
+    .replica-lbl { font-size: 10.5px; color: #fff; text-align: center; max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
+    .replica-dock { position: relative; z-index: 5; padding: 6px 22px 10px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .replica-dock-row { width: 100%; display: flex; justify-content: space-between; }
+    .replica-dock-btn { width: 54px; height: 54px; border-radius: 15px; display: grid; place-items: center; box-shadow: 0 6px 14px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.22); }
+    .replica-dock-btn svg { width: 30px; height: 30px; max-width: none; filter: none; }
+    .replica-home-bar { width: 116px; height: 4.5px; border-radius: 999px; background: rgba(255,255,255,0.88); margin-top: 8px; }
     @media (max-width: 900px) {
       .callout-grid { grid-template-columns: 1fr; gap: 24px; }
       .callout-col { gap: 20px; }
@@ -660,155 +752,101 @@
         </div>
 
         <div class="center-device">
-          <svg viewBox="0 0 280 560" aria-label="阳光户外专属桌面 1:1 模型">
-            <defs>
-              <clipPath id="f1ScreenClip">
-                <rect x="17" y="17" width="238" height="526" rx="30"/>
-              </clipPath>
-              <linearGradient id="f1Sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#38bdf8"/>
-                <stop offset="30%" stop-color="#93c5fd"/>
-                <stop offset="55%" stop-color="#fef9c3"/>
-                <stop offset="78%" stop-color="#bbf7d0"/>
-                <stop offset="100%" stop-color="#22c55e"/>
-              </linearGradient>
-              <radialGradient id="f1Ig" cx="30%" cy="107%" r="120%">
-                <stop offset="0%" stop-color="#fdf497"/>
-                <stop offset="45%" stop-color="#fd5949"/>
-                <stop offset="65%" stop-color="#d6249f"/>
-                <stop offset="95%" stop-color="#285AEB"/>
-              </radialGradient>
-            </defs>
-            <!-- Left Smart Key & Right Power Key -->
-            <rect x="2" y="156" width="8" height="56" rx="4" fill="#ff5a2f"/>
-            <rect x="263" y="156" width="6" height="48" rx="3" fill="#475569"/>
-            <!-- Phone Bezel -->
-            <rect x="8" y="8" width="256" height="544" rx="38" fill="#181c24"/>
-            <g clip-path="url(#f1ScreenClip)">
-              <rect x="17" y="17" width="238" height="526" fill="url(#f1Sky)"/>
-              <!-- Mountain silhouettes -->
-              <path d="M17 290 L70 238 L120 268 L175 218 L225 256 L255 234 L255 543 L17 543 Z" fill="rgba(74,222,128,0.55)"/>
-              <path d="M17 340 L95 304 L160 338 L228 296 L255 316 L255 543 L17 543 Z" fill="rgba(22,163,74,0.75)"/>
-
-              <!-- Status Bar -->
-              <text x="32" y="34" fill="#fff" font-size="9.5" font-weight="700">18:14</text>
-              <circle cx="136" cy="31" r="4.5" fill="#0b0d11"/>
-              <rect x="196" y="29" width="2" height="3" fill="#fff"/>
-              <rect x="199" y="27" width="2" height="5" fill="#fff"/>
-              <rect x="202" y="25" width="2" height="7" fill="#fff"/>
-              <text x="208" y="34" fill="#fff" font-size="8.5" font-weight="700">4G</text>
-              <rect x="223" y="25" width="16" height="10" rx="2.5" fill="#f5c518"/>
-              <text x="231" y="33" text-anchor="middle" fill="#111" font-size="7.5" font-weight="800">41</text>
-
-              <!-- Top Bar -->
-              <rect x="28" y="44" width="88" height="22" rx="11" fill="rgba(255,255,255,0.88)"/>
-              <circle cx="38" cy="57" r="2.2" fill="none" stroke="#ff5a2f" stroke-width="1.2"/>
-              <circle cx="45" cy="57" r="2.2" fill="none" stroke="#ff5a2f" stroke-width="1.2"/>
-              <text x="52" y="58" fill="#0f172a" font-size="9" font-weight="700">Cycling mode</text>
-              <circle cx="206" cy="55" r="11" fill="rgba(255,255,255,0.88)"/>
-              <circle cx="206" cy="55" r="4" fill="none" stroke="#0f172a" stroke-width="1.4"/>
-              <circle cx="233" cy="55" r="11" fill="rgba(255,255,255,0.88)"/>
-              <path d="M230 51 h5 v8 h-5 M233 55 h5" fill="none" stroke="#0f172a" stroke-width="1.4" stroke-linecap="round"/>
-
-              <!-- Big Two-Tone Clock -->
-              <text x="136" y="114" text-anchor="middle" fill="#fff" font-size="42" font-weight="900">1<tspan fill="#f5c518">8</tspan>:14</text>
-              <text x="136" y="132" text-anchor="middle" fill="rgba(255,255,255,0.95)" font-size="9" font-weight="600">Saturday, November 28</text>
-
-              <!-- Bento Cards -->
-              <rect x="28" y="152" width="104" height="114" rx="14" fill="rgba(255,255,255,0.88)"/>
-              <text x="38" y="170" fill="#0f172a" font-size="11.5" font-weight="800">Cycling</text>
-              <path d="M110 168 c3-3 6-3 8 0 s5 2 7-2" fill="none" stroke="#ff5a2f" stroke-width="1.8" stroke-linecap="round"/>
-              <text x="38" y="226" fill="#475569" font-size="7.5">the most recent</text>
-              <text x="38" y="244" fill="#0f172a" font-size="13.5" font-weight="900">0.19</text>
-              <text x="38" y="254" fill="#475569" font-size="7">kilometer</text>
-              <text x="88" y="244" fill="#0f172a" font-size="13.5" font-weight="900">00:29</text>
-              <text x="88" y="254" fill="#475569" font-size="7">duration</text>
-
-              <rect x="140" y="152" width="104" height="52" rx="14" fill="rgba(255,255,255,0.88)"/>
-              <text x="149" y="175" fill="#0f172a" font-size="10.5" font-weight="800">Start cycling</text>
-              <text x="228" y="176" fill="#ff5a2f" font-size="12" font-weight="900">→</text>
-              <text x="149" y="191" fill="#475569" font-size="7.5">Start a new itinerary</text>
-
-              <rect x="140" y="210" width="104" height="56" rx="14" fill="rgba(255,255,255,0.88)"/>
-              <text x="149" y="224" fill="#ff5a2f" font-size="7.5" font-weight="700">Clear</text>
-              <text x="149" y="242" fill="#0f172a" font-size="15" font-weight="900">26°</text>
-              <circle cx="192" cy="226" r="4" fill="#fbbf24"/><text x="192" y="241" text-anchor="middle" fill="#0f172a" font-size="7">28°</text>
-              <circle cx="211" cy="226" r="4" fill="#cbd5e1"/><text x="211" y="241" text-anchor="middle" fill="#0f172a" font-size="7">25°</text>
-              <circle cx="230" cy="226" r="3.5" fill="#facc15"/><text x="230" y="241" text-anchor="middle" fill="#0f172a" font-size="7">22°</text>
-              <text x="149" y="256" fill="#475569" font-size="7">UV Low · Wind 8 km/h</text>
-
-              <!-- 4x2 Real Brand App Icons -->
-              <!-- Row 1 -->
-              <rect x="34" y="286" width="40" height="40" rx="11" fill="#fff"/>
-              <path d="M54 294 c-5 0-9 4-9 9 c0 6 9 15 9 15 s9-9 9-15 c0-5-4-9-9-9z" fill="#34a853"/>
-              <path d="M54 294 c-5 0-9 4-9 9 c0 2 1 5 2.5 7 l6.5-7 z" fill="#ea4335"/>
-              <path d="M54 294 v9 l6.5 7 c1.5-2 2.5-5 2.5-7 c0-5-4-9-9-9z" fill="#4285f4"/>
-              <circle cx="54" cy="303" r="3.2" fill="#fff"/>
-              <text x="54" y="337" text-anchor="middle" fill="#fff" font-size="7">Google Maps</text>
-
-              <rect x="88" y="286" width="40" height="40" rx="11" fill="#6aa127"/>
-              <circle cx="108" cy="306" r="11" fill="none" stroke="#fff" stroke-width="2"/>
-              <path d="M100 311 l5-7 3.5 4 4.5-6 4 9z" fill="#fff"/>
-              <text x="108" y="337" text-anchor="middle" fill="#fff" font-size="7">Komoot</text>
-
-              <rect x="142" y="286" width="40" height="40" rx="11" fill="#fc4c02"/>
-              <polygon points="160,295 153,310 157,310 160,304 163,310 167,310" fill="#fff"/>
-              <polygon points="166,306 163,313 169,313 172,306" fill="rgba(255,255,255,0.65)"/>
-              <text x="162" y="337" text-anchor="middle" fill="#fff" font-size="7">Strava</text>
-
-              <rect x="196" y="286" width="40" height="40" rx="11" fill="#191414"/>
-              <circle cx="216" cy="306" r="12" fill="#1db954"/>
-              <path d="M210 303 c4-1 9-1 12 1 M211 307 c3-1 7-1 10 1 M212 311 c2.5-.8 6-.6 8 .8" fill="none" stroke="#191414" stroke-width="1.8" stroke-linecap="round"/>
-              <text x="216" y="337" text-anchor="middle" fill="#fff" font-size="7">Spotify</text>
-
-              <!-- Row 2 -->
-              <rect x="34" y="352" width="40" height="40" rx="11" fill="#181818"/>
-              <circle cx="54" cy="372" r="12" fill="#ff0000"/>
-              <circle cx="54" cy="372" r="7" fill="none" stroke="#fff" stroke-width="1.5"/>
-              <polygon points="52,368.5 58,372 52,375.5" fill="#fff"/>
-              <text x="54" y="403" text-anchor="middle" fill="#fff" font-size="7">YouTube Mu...</text>
-
-              <rect x="88" y="352" width="40" height="40" rx="11" fill="#25d366"/>
-              <circle cx="108" cy="372" r="10" fill="none" stroke="#fff" stroke-width="2.2"/>
-              <path d="M104 368 c1 4 4 7 8 8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-              <text x="108" y="403" text-anchor="middle" fill="#fff" font-size="7">WhatsApp</text>
-
-              <rect x="142" y="352" width="40" height="40" rx="11" fill="url(#f1Ig)"/>
-              <rect x="152" y="362" width="20" height="20" rx="5.5" fill="none" stroke="#fff" stroke-width="2"/>
-              <circle cx="162" cy="372" r="4.5" fill="none" stroke="#fff" stroke-width="2"/>
-              <circle cx="168" cy="366" r="1.2" fill="#fff"/>
-              <text x="162" y="403" text-anchor="middle" fill="#fff" font-size="7">Instagram</text>
-
-              <rect x="196" y="352" width="40" height="40" rx="11" fill="#1e2430"/>
-              <circle cx="216" cy="372" r="11" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.4"/>
-              <polygon points="216,363 219,372 216,370.5 213,372" fill="#ff4d2e"/>
-              <polygon points="216,381 219,372 216,373.5 213,372" fill="#e2e8f0"/>
-              <text x="216" y="403" text-anchor="middle" fill="#fff" font-size="7">Compass</text>
-
-              <!-- Page Dots -->
-              <circle cx="131" cy="454" r="3.5" fill="#ff5a2f"/>
-              <circle cx="141" cy="454" r="2.8" fill="rgba(255,255,255,0.5)"/>
-
-              <!-- 4 Dock Icons -->
-              <rect x="34" y="468" width="40" height="40" rx="11" fill="#28c76f"/>
-              <path d="M47 481 c2 6 7 11 13 13 l3-3 -3-3 -2 2 c-3-1-6-4-7-7 l2-2 -3-3z" fill="#fff"/>
-
-              <rect x="88" y="468" width="40" height="40" rx="11" fill="#fa4a5b"/>
-              <path d="M107 492 v-10 l7-2 v8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
-              <circle cx="105" cy="493" r="2.8" fill="#fff"/><circle cx="112" cy="490" r="2.8" fill="#fff"/>
-
-              <rect x="142" y="468" width="40" height="40" rx="11" fill="#475266"/>
-              <rect x="152" y="481" width="20" height="14" rx="3" fill="#e2e8f0"/>
-              <circle cx="162" cy="488" r="4" fill="#1e293b"/><circle cx="162" cy="488" r="2" fill="#38bdf8"/>
-
-              <rect x="196" y="468" width="40" height="40" rx="11" fill="#2e86de"/>
-              <circle cx="216" cy="488" r="9.5" fill="rgba(255,255,255,0.18)" stroke="#fff" stroke-width="1.5"/>
-              <polygon points="220,484 217,490 212,492 215,486" fill="#fff"/>
-
-              <!-- White Home Indicator -->
-              <rect x="92" y="524" width="88" height="4" rx="2" fill="rgba(255,255,255,0.88)"/>
-            </g>
-          </svg>
+          <div class="replica-wrap" aria-label="阳光户外专属桌面 1:1 界面">
+            <div class="replica-scaler">
+              <div class="replica-side-key"></div>
+              <div class="replica-power-key"></div>
+              <div class="replica-bezel">
+                <div class="replica-screen">
+                  <div class="replica-wallpaper">
+                    <svg viewBox="0 0 360 760" preserveAspectRatio="none" aria-hidden="true">
+                      <path d="M0 360 L75 285 L145 328 L220 255 L295 305 L360 272 L360 760 L0 760 Z" fill="rgba(74, 222, 128, 0.55)" />
+                      <path d="M0 430 L110 382 L205 426 L310 370 L360 398 L360 760 L0 760 Z" fill="rgba(22, 163, 74, 0.72)" />
+                      <rect x="0" y="420" width="360" height="340" fill="url(#repFade)" />
+                      <defs><linearGradient id="repFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(21,128,61,0)"/><stop offset="100%" stop-color="rgba(20,83,45,0.68)"/></linearGradient></defs>
+                    </svg>
+                  </div>
+                  <div class="replica-status">
+                    <span>18:20</span>
+                    <div class="replica-punch"></div>
+                    <div style="display:flex;align-items:center;gap:6px;font-size:11px;">
+                      <span class="replica-sig"><span></span><span></span><span></span><span></span></span>
+                      <span>4G</span>
+                      <span style="display:inline-flex;align-items:center;"><span class="replica-bat">41</span><span class="replica-bat-cap"></span></span>
+                    </div>
+                  </div>
+                  <div class="replica-topbar">
+                    <div class="replica-pill">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff5a2f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="max-width:none;filter:none;"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
+                      <span>Cycling mode</span>
+                    </div>
+                    <div style="display:flex;gap:8px;">
+                      <div class="replica-cbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+                      <div class="replica-cbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
+                    </div>
+                  </div>
+                  <div class="replica-body">
+                    <div class="replica-clock">
+                      <div class="replica-time">1<span style="color:#f5c518;">8</span>:20</div>
+                      <div class="replica-date">Saturday, November 28</div>
+                    </div>
+                    <div class="replica-bento">
+                      <div class="replica-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                          <div style="font-size:16px;font-weight:700;">Cycling</div>
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff5a2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="max-width:none;filter:none;"><path d="M3 17c3-4 6-4 9-1s6 2 9-3"/><circle cx="3" cy="17" r="2" fill="#ff5a2f"/><circle cx="21" cy="13" r="2" fill="#ff5a2f"/></svg>
+                        </div>
+                        <div>
+                          <div style="font-size:10.5px;color:#475569;margin-bottom:5px;">the most recent</div>
+                          <div style="display:flex;justify-content:space-between;gap:6px;">
+                            <div><div style="font-size:19px;font-weight:800;line-height:1.1;">0.19</div><div style="font-size:10px;color:#475569;">kilometer</div></div>
+                            <div><div style="font-size:19px;font-weight:800;line-height:1.1;">00:29</div><div style="font-size:10px;color:#475569;">duration</div></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div style="display:flex;flex-direction:column;gap:10px;">
+                        <div class="replica-card" style="flex:0.46;display:flex;flex-direction:column;justify-content:center;padding:10px 13px;">
+                          <div style="display:flex;justify-content:space-between;align-items:center;font-size:14.5px;font-weight:700;"><span>Start cycling</span><span style="color:#ff5a2f;font-size:18px;font-weight:900;">→</span></div>
+                          <div style="font-size:10.5px;color:#475569;margin-top:2px;">Start a new itinerary</div>
+                        </div>
+                        <div class="replica-card" style="flex:0.54;display:flex;flex-direction:column;justify-content:space-between;padding:10px 13px;">
+                          <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <div><div style="color:#ff5a2f;font-size:10px;font-weight:700;">Clear</div><div style="font-size:21px;font-weight:800;line-height:1.1;">26°</div></div>
+                            <div style="display:flex;gap:10px;font-size:10px;text-align:center;font-weight:600;">
+                              <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="max-width:none;filter:none;"><circle cx="12" cy="12" r="5" fill="#ffb800"/><g stroke="#ffb800" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></g></svg><br>28°</div>
+                              <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="max-width:none;filter:none;"><circle cx="15" cy="8" r="4" fill="#ffb800"/><path d="M7 18h10a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 6.5 11 3.5 3.5 0 0 0 7 18z" fill="#e2e8f0"/></svg><br>25°</div>
+                              <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="max-width:none;filter:none;"><path d="M20.35 15.65A8.5 8.5 0 0 1 8.35 3.65a8.5 8.5 0 1 0 12 12z" fill="#facc15"/></svg><br>22°</div>
+                            </div>
+                          </div>
+                          <div style="font-size:10px;color:#475569;">UV Low · Wind 8 km/h</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="replica-apps">
+                      <div class="replica-app"><div class="replica-icon" style="background:#ffffff;"><svg viewBox="0 0 48 48"><path d="M24 4c-8.3 0-15 6.7-15 15 0 10.6 15 25 15 25s15-14.4 15-25c0-8.3-6.7-15-15-15z" fill="#34a853"/><path d="M24 4c-8.3 0-15 6.7-15 15 0 3.7 1.6 7.8 4.1 11.7L24 19V4z" fill="#ea4335"/><path d="M24 4v15l10.9 11.7C37.4 26.8 39 22.7 39 19c0-8.3-6.7-15-15-15z" fill="#4285f4"/><path d="M13.1 30.7C16.7 36.2 24 44 24 44s7.3-7.8 10.9-13.3L24 19 13.1 30.7z" fill="#fbbc04"/><circle cx="24" cy="19" r="5.5" fill="#fff"/></svg></div><span class="replica-lbl">Google Maps</span></div>
+                      <div class="replica-app"><div class="replica-icon" style="background:linear-gradient(145deg,#76b82a,#568f19);"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="#fff" stroke-width="3.2"/><path d="M11 31l8-11 5.5 6.5L31 18l6 13z" fill="#fff"/><circle cx="24" cy="24" r="3" fill="#76b82a"/></svg></div><span class="replica-lbl">Komoot</span></div>
+                      <div class="replica-app"><div class="replica-icon" style="background:linear-gradient(145deg,#ff5a14,#e03e00);"><svg viewBox="0 0 48 48"><polygon points="21,8 10,30 16.5,30 21,21 25.5,30 32,30" fill="#fff"/><polygon points="29.5,24 25.5,32 33.5,32 38,24" fill="rgba(255,255,255,0.65)"/><polygon points="25.5,30 29.5,38 33.5,30" fill="rgba(255,255,255,0.65)"/></svg></div><span class="replica-lbl">Strava</span></div>
+                      <div class="replica-app"><div class="replica-icon" style="background:#191414;"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#1db954"/><path d="M14.5 19.5c6-1.8 13.5-1.5 19.5 1.6" fill="none" stroke="#191414" stroke-width="3.2" stroke-linecap="round"/><path d="M16 25c4.8-1.4 10.8-1.1 15.6 1.4" fill="none" stroke="#191414" stroke-width="2.8" stroke-linecap="round"/><path d="M17.5 30.2c3.8-1 8.5-.8 12.2 1.1" fill="none" stroke="#191414" stroke-width="2.4" stroke-linecap="round"/></svg></div><span class="replica-lbl">Spotify</span></div>
+                      <div class="replica-app"><div class="replica-icon" style="background:#181818;"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#ff0000"/><circle cx="24" cy="24" r="11.5" fill="none" stroke="#fff" stroke-width="2.4"/><polygon points="21,18.5 30.5,24 21,29.5" fill="#fff"/></svg></div><span class="replica-lbl">YouTube Mu...</span></div>
+                      <div class="replica-app"><div class="replica-icon" style="background:linear-gradient(145deg,#2ee673,#18b854);"><svg viewBox="0 0 48 48"><path d="M24 9c-8.3 0-15 6.4-15 14.3 0 2.9.9 5.6 2.5 7.9L9.8 39l8.1-2.1c1.9.9 4 1.4 6.1 1.4 8.3 0 15-6.4 15-14.3S32.3 9 24 9z" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><path d="M19.2 17.8c-.4-.9-.8-.9-1.2-.9h-1c-.4 0-1 .1-1.5.7-.5.6-1.9 1.9-1.9 4.5s2 5.2 2.2 5.6c.3.4 3.8 6 9.3 8.2 4.6 1.8 5.5 1.4 6.5 1.3 1-.1 3.2-1.3 3.7-2.6.5-1.3.5-2.4.3-2.6-.1-.2-.5-.4-1.1-.7-.6-.3-3.2-1.6-3.7-1.7-.5-.2-.9-.3-1.2.3-.4.6-1.4 1.7-1.7 2.1-.3.4-.6.4-1.2.1-.6-.3-2.4-.9-4.5-2.8-1.7-1.5-2.8-3.3-3.1-3.9-.3-.6 0-.9.3-1.2.3-.3.6-.7.9-1 .3-.4.4-.6.6-1 .2-.4.1-.7 0-1-.2-.3-1.2-2.9-1.6-3.8z" fill="#fff"/></svg></div><span class="replica-lbl">WhatsApp</span></div>
+                      <div class="replica-app"><div class="replica-icon" style="background:radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);"><svg viewBox="0 0 48 48"><rect x="10" y="10" width="28" height="28" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="32.5" cy="15.5" r="2" fill="#fff"/></svg></div><span class="replica-lbl">Instagram</span></div>
+                      <div class="replica-app"><div class="replica-icon" style="background:linear-gradient(145deg,#2a303c,#14171d);"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/><polygon points="24,10 28.5,24 24,22 19.5,24" fill="#ff4d2e"/><polygon points="24,38 28.5,24 24,26 19.5,24" fill="#e2e8f0"/><circle cx="24" cy="24" r="2.2" fill="#14171d" stroke="#fff" stroke-width="1.2"/></svg></div><span class="replica-lbl">Compass</span></div>
+                    </div>
+                  </div>
+                  <div class="replica-dock">
+                    <div style="display:flex;gap:8px;align-items:center;"><span style="width:8px;height:8px;border-radius:50%;background:#ff5a2f;"></span><span style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.4);"></span></div>
+                    <div class="replica-dock-row">
+                      <div class="replica-dock-btn" style="background:linear-gradient(145deg,#34d37d,#1e9e56);"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg></div>
+                      <div class="replica-dock-btn" style="background:linear-gradient(145deg,#ff5e6c,#e63244);"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg></div>
+                      <div class="replica-dock-btn" style="background:linear-gradient(145deg,#5b667a,#353c49);"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7a2 2 0 0 1 2-2h2l1.5-2h5L16 5h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z" fill="#e2e8f0"/><circle cx="12" cy="12.5" r="4.2" fill="#1e293b"/><circle cx="12" cy="12.5" r="2.5" fill="#38bdf8"/><circle cx="11" cy="11.5" r="0.8" fill="#fff"/><circle cx="17.5" cy="8" r="0.9" fill="#ef4444"/></svg></div>
+                      <div class="replica-dock-btn" style="background:linear-gradient(145deg,#3b9eff,#1a6fd4);"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.8" fill="rgba(255,255,255,0.14)"/><polygon points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5" fill="#fff"/><polygon points="15.5,8.5 13.5,13.5 10.5,10.5" fill="#ff5252"/></svg></div>
+                    </div>
+                    <div class="replica-home-bar"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="callout-col">
