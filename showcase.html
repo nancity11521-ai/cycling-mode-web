@@ -652,6 +652,36 @@
     }
     .cost-note h4 { font-size: 15px; color: #0f172a; margin-bottom: 6px; }
 
+    .real-posters-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+    }
+    @media (max-width: 860px) { .real-posters-grid { grid-template-columns: repeat(2, 1fr); } }
+    .real-poster-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 10px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+      text-align: center;
+    }
+    .real-poster-item img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+    }
+    .real-poster-item span {
+      display: block;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
     /* Right Side Page Dots */
     .side-dots {
       position: fixed;
@@ -698,6 +728,7 @@
     <a href="#app-map" title="Cycling 地图轨迹"></a>
     <a href="#app-watermark" title="Cycling 水印记录"></a>
     <a href="#app-poster" title="Cycling 分享海报"></a>
+    <a href="#app-poster-real" title="真实照片水印效果"></a>
     <a href="#f2" title="小部件联动"></a>
     <a href="#app-customize" title="小部件与应用切换"></a>
     <a href="#f3" title="雨盾防误触"></a>
@@ -1030,6 +1061,36 @@
             <text x="97" y="290" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">样式 4 · 田野水印风</text>
           </g>
         </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 2E: Real Photo Watermark Showcase -->
+  <section class="slide" id="app-poster-real">
+    <div class="slide-inner">
+      <div class="layered-head" style="margin:0 0 8px;">
+        <div class="eyebrow-sm">重点应用 02 · 真实照片水印成片效果</div>
+        <h2>4 种风格实拍照片分享效果</h2>
+        <p>上传自己的海边落日、夜骑街道、海岸余晖或田野实拍照片，即可一键叠加专属骑行数据、轨迹曲线与品牌水印，轻松晒出运动大片。</p>
+      </div>
+
+      <div class="real-posters-grid">
+        <div class="real-poster-item">
+          <img src="share-real-1.jpg" alt="样式 1 居中落日风实拍图" />
+          <span>样式 1 · 居中落日风</span>
+        </div>
+        <div class="real-poster-item">
+          <img src="share-real-2.jpg" alt="样式 2 右对齐夜景风实拍图" />
+          <span>样式 2 · 右对齐夜景风</span>
+        </div>
+        <div class="real-poster-item">
+          <img src="share-real-3.jpg" alt="样式 3 左对齐+右上轨迹实拍图" />
+          <span>样式 3 · 左对齐 + 右上轨迹</span>
+        </div>
+        <div class="real-poster-item">
+          <img src="share-real-4.jpg" alt="样式 4 田野水印风实拍图" />
+          <span>样式 4 · 田野水印风</span>
+        </div>
       </div>
     </div>
   </section>
