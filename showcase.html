@@ -388,6 +388,73 @@
       color: var(--muted);
     }
 
+    /* Dedicated Large Sub-Page Spotlight */
+    .subpage-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      align-items: center;
+      gap: 48px;
+    }
+    .subpage-grid.reverse {
+      grid-template-columns: 340px 1fr;
+    }
+    .subpage-grid.reverse .subpage-visual { order: -1; }
+    @media (max-width: 860px) {
+      .subpage-grid, .subpage-grid.reverse { grid-template-columns: 1fr; gap: 28px; }
+      .subpage-grid.reverse .subpage-visual { order: 0; }
+    }
+    .subpage-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #c2410c;
+      background: #ffedd5;
+      border: 1px solid #fed7aa;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .subpage-text h2 {
+      font-size: clamp(28px, 3.6vw, 38px);
+      font-weight: 900;
+      line-height: 1.22;
+      margin-bottom: 10px;
+    }
+    .subpage-sub {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0284c7;
+      margin-bottom: 14px;
+    }
+    .subpage-desc {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .subpage-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 14px;
+      color: #334155;
+    }
+    .subpage-list li::before {
+      content: "✦ ";
+      color: var(--green);
+      font-weight: 900;
+    }
+    .subpage-visual {
+      display: flex;
+      justify-content: center;
+    }
+    .subpage-visual svg {
+      width: 100%;
+      max-width: 330px;
+      height: auto;
+      filter: drop-shadow(0 24px 48px rgba(15, 23, 42, 0.16));
+    }
+
     /* Challenges & API Costs Slides */
     .section-head { margin-bottom: 24px; }
     .section-head .eyebrow {
@@ -514,9 +581,12 @@
       <div class="brand"><span class="brand-dot"></span>Cycling Mode · 阳光户外骑行方案</div>
       <div class="nav-links">
         <a href="#f1">专属桌面</a>
-        <a href="#f2">小部件联动</a>
-        <a href="#f3">雨盾防误触</a>
-        <a href="#f4">双闪与海报</a>
+        <a href="#app-tracker">骑行码表</a>
+        <a href="#app-map">地图轨迹</a>
+        <a href="#app-watermark">水印记录</a>
+        <a href="#app-poster">分享海报</a>
+        <a href="#f2">小部件</a>
+        <a href="#f3">雨盾模式</a>
         <a href="#challenges">开发难点</a>
         <a href="#pricing">API 费用</a>
       </div>
@@ -527,9 +597,13 @@
   <aside class="side-dots" aria-label="页面导航">
     <a href="#hero" title="总览"></a>
     <a href="#f1" title="专属桌面"></a>
+    <a href="#app-tracker" title="Start cycling 码表"></a>
+    <a href="#app-map" title="Cycling 地图轨迹"></a>
+    <a href="#app-watermark" title="Cycling 水印记录"></a>
+    <a href="#app-poster" title="Cycling 分享海报"></a>
     <a href="#f2" title="小部件联动"></a>
     <a href="#f3" title="雨盾防误触"></a>
-    <a href="#f4" title="双闪与海报"></a>
+    <a href="#f4" title="双闪与警报"></a>
     <a href="#challenges" title="开发难点"></a>
     <a href="#pricing" title="API 费用"></a>
   </aside>
@@ -548,6 +622,7 @@
       </div>
     </div>
   </section>
+
 
   <!-- Slide 2: Pattern 1 (Center Phone + 4 Hairline Callouts) -->
   <section class="slide" id="f1">
@@ -648,6 +723,247 @@
     </div>
   </section>
 
+
+  <!-- Slide 2A: Core App 1 - Start cycling (Built-in GNSS Tracker Sub-page) -->
+  <section class="slide" id="app-tracker">
+    <div class="slide-inner">
+      <div class="subpage-grid">
+        <div class="subpage-text">
+          <span class="subpage-tag">重点应用 01 · Start cycling</span>
+          <h2>内置 GNSS 骑行码表子页面</h2>
+          <div class="subpage-sub">点击「Start cycling →」或右侧实体键直达，全屏高对比度仪表盘</div>
+          <p class="subpage-desc">专为强光户外骑行打造的全屏码表：顶部保留系统状态栏与 GNSS 12 星信号状态，中央超大字体实时展示当前时速，下方 6 宫格同步追踪骑行距离、时长、均速、极速、累计爬升与卡路里。</p>
+          <ul class="subpage-list">
+            <li>支持模拟 GPS 实时骑行、自动暂停与一键结束保存记录</li>
+            <li>内置 6 大骑行快捷工具：数字车铃、双闪提醒、驻车警报、悬浮窗、语音播报、防误触雨盾模式</li>
+            <li>底部常驻大尺寸控制按钮，戴手套也能准确点击开始/暂停</li>
+          </ul>
+        </div>
+        <div class="subpage-visual">
+          <svg viewBox="0 0 300 600" aria-label="Start cycling 骑行码表子页面大图">
+            <rect x="8" y="8" width="284" height="584" rx="40" fill="#181c24"/>
+            <rect x="18" y="18" width="264" height="564" rx="32" fill="#f4f7f5"/>
+            <!-- Status Bar -->
+            <text x="36" y="40" fill="#0f172a" font-size="11" font-weight="700">17:52</text>
+            <circle cx="150" cy="36" r="5" fill="#0f172a"/>
+            <text x="232" y="40" fill="#0f172a" font-size="10" font-weight="700">4G</text>
+            <rect x="250" y="30" width="20" height="12" rx="3" fill="#f5c518"/>
+            <text x="260" y="39" text-anchor="middle" fill="#111" font-size="8.5" font-weight="800">41</text>
+            <!-- Header -->
+            <text x="32" y="68" fill="#0f172a" font-size="13" font-weight="800">← 骑行码表</text>
+            <rect x="190" y="54" width="78" height="20" rx="10" fill="#dcfce7"/>
+            <text x="229" y="67" text-anchor="middle" fill="#15803d" font-size="9.5" font-weight="700">🛰 GNSS 12星</text>
+            <!-- Speed Hero -->
+            <rect x="30" y="86" width="240" height="114" rx="20" fill="#ffffff" stroke="rgba(15,23,42,0.06)"/>
+            <text x="150" y="108" text-anchor="middle" fill="#64748b" font-size="10.5">实时速度（GPS 记录中）</text>
+            <text x="150" y="164" text-anchor="middle" fill="#0f172a" font-size="50" font-weight="900">28.4</text>
+            <text x="150" y="184" text-anchor="middle" fill="#64748b" font-size="11">km/h</text>
+            <!-- 6 Metrics -->
+            <rect x="30" y="210" width="116" height="48" rx="12" fill="#fff"/><text x="40" y="226" fill="#64748b" font-size="9.5">骑行距离</text><text x="40" y="246" fill="#0f172a" font-size="15" font-weight="800">12.40 km</text>
+            <rect x="154" y="210" width="116" height="48" rx="12" fill="#fff"/><text x="164" y="226" fill="#64748b" font-size="9.5">骑行时长</text><text x="164" y="246" fill="#0f172a" font-size="15" font-weight="800">26:15</text>
+            <rect x="30" y="266" width="116" height="48" rx="12" fill="#fff"/><text x="40" y="282" fill="#64748b" font-size="9.5">平均速度</text><text x="40" y="302" fill="#0f172a" font-size="15" font-weight="800">24.8 km/h</text>
+            <rect x="154" y="266" width="116" height="48" rx="12" fill="#fff"/><text x="164" y="282" fill="#64748b" font-size="9.5">最高速度</text><text x="164" y="302" fill="#0f172a" font-size="15" font-weight="800">33.6 km/h</text>
+            <rect x="30" y="322" width="116" height="48" rx="12" fill="#fff"/><text x="40" y="338" fill="#64748b" font-size="9.5">累计爬升</text><text x="40" y="358" fill="#0f172a" font-size="15" font-weight="800">142 m</text>
+            <rect x="154" y="322" width="116" height="48" rx="12" fill="#fff"/><text x="164" y="338" fill="#64748b" font-size="9.5">卡路里</text><text x="164" y="358" fill="#0f172a" font-size="15" font-weight="800">386 kcal</text>
+            <!-- 6 Tools -->
+            <rect x="30" y="384" width="74" height="48" rx="12" fill="#fff"/><text x="67" y="413" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="600">🔔 车铃</text>
+            <rect x="113" y="384" width="74" height="48" rx="12" fill="#ff5a2f"/><text x="150" y="413" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">⚡ 双闪</text>
+            <rect x="196" y="384" width="74" height="48" rx="12" fill="#fff"/><text x="233" y="413" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="600">🛡 警报</text>
+            <rect x="30" y="440" width="74" height="48" rx="12" fill="#fff"/><text x="67" y="469" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="600">🗗 悬浮窗</text>
+            <rect x="113" y="440" width="74" height="48" rx="12" fill="#ff5a2f"/><text x="150" y="469" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">🔊 语音</text>
+            <rect x="196" y="440" width="74" height="48" rx="12" fill="#fff"/><text x="233" y="469" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="600">🔒 雨盾</text>
+            <!-- Controls -->
+            <rect x="30" y="514" width="116" height="44" rx="14" fill="#e2e8f0"/><text x="88" y="541" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">⏸ 暂停</text>
+            <rect x="154" y="514" width="116" height="44" rx="14" fill="#ff5a2f"/><text x="212" y="541" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">⏹ 结束保存</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 2B: Core App 2 - Cycling Sub-page 1 (Street Map Track) -->
+  <section class="slide" id="app-map">
+    <div class="slide-inner">
+      <div class="subpage-grid reverse">
+        <div class="subpage-text">
+          <span class="subpage-tag">重点应用 02 · Cycling 子页面 1</span>
+          <h2>街道地图轨迹详情页</h2>
+          <div class="subpage-sub">点击桌面「Cycling」卡片进入，全屏还原完整骑行路线</div>
+          <p class="subpage-desc">顶部保留系统状态栏与「地图轨迹 / 水印记录」双 Tab 切换；中间铺满浅色高颜值街道地图与绿色 GPS 轨迹曲线，底部悬浮白色汇总卡片清晰呈现本次骑行的全部核心指标。</p>
+          <ul class="subpage-list">
+            <li>大字展示骑行里程（如 `0.19 公里`）与黄色醒目「分享」按钮</li>
+            <li>清晰列出骑行模式、耗时、最高速度、平均速度与当天天气</li>
+            <li>点击右上角「分享」按钮即可直接生成照片水印海报</li>
+          </ul>
+        </div>
+        <div class="subpage-visual">
+          <svg viewBox="0 0 300 600" aria-label="Cycling 地图轨迹子页面大图">
+            <rect x="8" y="8" width="284" height="584" rx="40" fill="#181c24"/>
+            <rect x="18" y="18" width="264" height="564" rx="32" fill="#f5f2eb"/>
+            <!-- Top White Header + Status Bar -->
+            <rect x="18" y="18" width="264" height="74" rx="0" fill="#ffffff"/>
+            <text x="36" y="40" fill="#0f172a" font-size="11" font-weight="700">17:52</text>
+            <circle cx="150" cy="36" r="5" fill="#0f172a"/>
+            <text x="232" y="40" fill="#0f172a" font-size="10" font-weight="700">4G</text>
+            <rect x="250" y="30" width="20" height="12" rx="3" fill="#f5c518"/>
+            <text x="260" y="39" text-anchor="middle" fill="#111" font-size="8.5" font-weight="800">41</text>
+            <text x="34" y="76" fill="#0f172a" font-size="15" font-weight="700">‹</text>
+            <text x="115" y="76" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">地图轨迹</text>
+            <rect x="93" y="84" width="44" height="3" rx="1.5" fill="#22c55e"/>
+            <text x="195" y="76" text-anchor="middle" fill="#94a3b8" font-size="12.5" font-weight="600">水印记录</text>
+            <!-- Map Streets & Track -->
+            <rect x="34" y="114" width="84" height="60" rx="6" fill="#ebe7de"/>
+            <rect x="140" y="110" width="110" height="70" rx="8" fill="#ebe7de"/>
+            <path d="M18 190 L282 260 M180 94 L250 340 M40 310 L282 200" stroke="#dfe3e8" stroke-width="14" fill="none"/>
+            <path d="M98 242 C122 195, 165 188, 182 212 C198 236, 164 268, 146 250" stroke="#22c55e" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+            <circle cx="176" cy="204" r="10" fill="rgba(34,197,94,0.24)"/>
+            <circle cx="176" cy="204" r="5" fill="#22c55e" stroke="#fff" stroke-width="2"/>
+            <!-- Bottom Floating White Card -->
+            <rect x="30" y="370" width="240" height="196" rx="18" fill="#ffffff" filter="drop-shadow(0 8px 20px rgba(0,0,0,0.1))"/>
+            <text x="46" y="410" fill="#0f172a" font-size="30" font-weight="900">0.19 <tspan font-size="11" fill="#64748b" font-weight="500">公里</tspan></text>
+            <rect x="204" y="388" width="52" height="24" rx="12" fill="#fde047"/>
+            <text x="230" y="404" text-anchor="middle" fill="#111" font-size="10.5" font-weight="700">分享</text>
+            <text x="46" y="438" fill="#1e293b" font-size="11.5" font-weight="600">🚴 骑行模式  00:29</text>
+            <rect x="46" y="454" width="98" height="52" rx="10" fill="#f3f4f6"/>
+            <text x="95" y="473" text-anchor="middle" fill="#9ca3af" font-size="9.5">最高速度</text>
+            <text x="95" y="494" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="800">31.4 km/h</text>
+            <rect x="156" y="454" width="98" height="52" rx="10" fill="#f3f4f6"/>
+            <text x="205" y="473" text-anchor="middle" fill="#9ca3af" font-size="9.5">平均速度</text>
+            <text x="205" y="494" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="800">23.6 km/h</text>
+            <text x="46" y="544" fill="#9ca3af" font-size="10">2026年11月28日 11:25</text>
+            <text x="254" y="544" text-anchor="end" fill="#64748b" font-size="10">⛅ 晴 26°</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 2C: Core App 2 - Cycling Sub-page 2 (Watermark Records & GPX Export) -->
+  <section class="slide" id="app-watermark">
+    <div class="slide-inner">
+      <div class="subpage-grid">
+        <div class="subpage-text">
+          <span class="subpage-tag">重点应用 02 · Cycling 子页面 2</span>
+          <h2>水印记录列表 & GPX 轨迹导出</h2>
+          <div class="subpage-sub">切换至「水印记录」Tab，一站式管理历次骑行与数据导出</div>
+          <p class="subpage-desc">每次结束模拟或真实骑行保存后，记录都会自动归档至此列表；支持随时回顾每次骑行的距离、耗时与极速，并可一键生成照片水印海报或导出行业标准的 `.gpx` 轨迹文件。</p>
+          <ul class="subpage-list">
+            <li>按时间倒序展示历次骑行记录，核心数据一目了然</li>
+            <li>每条记录支持「🖼 生成水印海报」与「⬇ 导出 GPX」双操作</li>
+            <li>导出的 `.gpx` 文件可直接导入 Strava / Komoot 等运动平台</li>
+          </ul>
+        </div>
+        <div class="subpage-visual">
+          <svg viewBox="0 0 300 600" aria-label="Cycling 水印记录子页面大图">
+            <rect x="8" y="8" width="284" height="584" rx="40" fill="#181c24"/>
+            <rect x="18" y="18" width="264" height="564" rx="32" fill="#f3f4f6"/>
+            <!-- Top White Header + Status Bar -->
+            <rect x="18" y="18" width="264" height="74" fill="#ffffff"/>
+            <text x="36" y="40" fill="#0f172a" font-size="11" font-weight="700">17:52</text>
+            <circle cx="150" cy="36" r="5" fill="#0f172a"/>
+            <text x="232" y="40" fill="#0f172a" font-size="10" font-weight="700">4G</text>
+            <rect x="250" y="30" width="20" height="12" rx="3" fill="#f5c518"/>
+            <text x="260" y="39" text-anchor="middle" fill="#111" font-size="8.5" font-weight="800">41</text>
+            <text x="34" y="76" fill="#0f172a" font-size="15" font-weight="700">‹</text>
+            <text x="115" y="76" text-anchor="middle" fill="#94a3b8" font-size="12.5" font-weight="600">地图轨迹</text>
+            <text x="195" y="76" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">水印记录</text>
+            <rect x="173" y="84" width="44" height="3" rx="1.5" fill="#22c55e"/>
+            <!-- Record Card 1 -->
+            <rect x="30" y="108" width="240" height="110" rx="16" fill="#ffffff"/>
+            <text x="44" y="132" fill="#0f172a" font-size="12.5" font-weight="700">Morning Warmup Ride</text>
+            <text x="256" y="132" text-anchor="end" fill="#6b7280" font-size="10">Today 11:25</text>
+            <text x="44" y="156" fill="#ff5a2f" font-size="12" font-weight="800">0.19 km · 00:29 · 最高 31.4 km/h</text>
+            <rect x="44" y="172" width="104" height="30" rx="8" fill="#fde047"/>
+            <text x="96" y="191" text-anchor="middle" fill="#111827" font-size="10.5" font-weight="700">🖼 生成水印海报</text>
+            <rect x="156" y="172" width="84" height="30" rx="8" fill="#e5e7eb"/>
+            <text x="198" y="191" text-anchor="middle" fill="#111827" font-size="10.5" font-weight="600">⬇ 导出 GPX</text>
+            <!-- Record Card 2 -->
+            <rect x="30" y="232" width="240" height="110" rx="16" fill="#ffffff"/>
+            <text x="44" y="256" fill="#0f172a" font-size="12.5" font-weight="700">Sunset Coastal Loop</text>
+            <text x="256" y="256" text-anchor="end" fill="#6b7280" font-size="10">Yesterday</text>
+            <text x="44" y="280" fill="#ff5a2f" font-size="12" font-weight="800">24.60 km · 58:12 · 最高 36.2 km/h</text>
+            <rect x="44" y="296" width="104" height="30" rx="8" fill="#fde047"/>
+            <text x="96" y="315" text-anchor="middle" fill="#111827" font-size="10.5" font-weight="700">🖼 生成水印海报</text>
+            <rect x="156" y="296" width="84" height="30" rx="8" fill="#e5e7eb"/>
+            <text x="198" y="315" text-anchor="middle" fill="#111827" font-size="10.5" font-weight="600">⬇ 导出 GPX</text>
+            <!-- Record Card 3 -->
+            <rect x="30" y="356" width="240" height="110" rx="16" fill="#ffffff"/>
+            <text x="44" y="380" fill="#0f172a" font-size="12.5" font-weight="700">Greenway Weekend Ride</text>
+            <text x="256" y="380" text-anchor="end" fill="#6b7280" font-size="10">Nov 24</text>
+            <text x="44" y="404" fill="#ff5a2f" font-size="12" font-weight="800">42.18 km · 01:46 · 最高 38.5 km/h</text>
+            <rect x="44" y="420" width="104" height="30" rx="8" fill="#fde047"/>
+            <text x="96" y="439" text-anchor="middle" fill="#111827" font-size="10.5" font-weight="700">🖼 生成水印海报</text>
+            <rect x="156" y="420" width="84" height="30" rx="8" fill="#e5e7eb"/>
+            <text x="198" y="439" text-anchor="middle" fill="#111827" font-size="10.5" font-weight="600">⬇ 导出 GPX</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 2D: Core App 2 - Cycling Sub-page 3 (4 Photo Watermark Poster Styles) -->
+  <section class="slide" id="app-poster">
+    <div class="slide-inner">
+      <div class="layered-head">
+        <div class="eyebrow-sm">重点应用 02 · Cycling 子页面 3</div>
+        <h2>4 套阳光骑行照片水印分享海报</h2>
+        <p>点击「分享」或「生成水印海报」即可呼出：支持上传本地骑行照片作为底图，一键切换 4 种热门斜体白字运动水印版式并导出高清 PNG 分享朋友圈与小红书。</p>
+      </div>
+
+      <div class="layered-stage" style="background:linear-gradient(135deg,#e0f2fe,#dcfce7 55%,#fef9c3);">
+        <svg viewBox="0 0 900 320" aria-label="4 套骑行照片水印分享海报大图展示">
+          <!-- Style 1 -->
+          <g transform="translate(24, 16)">
+            <rect width="194" height="268" rx="16" fill="url(#p1)"/>
+            <defs><linearGradient id="p1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4c6d8a"/><stop offset="60%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#1e1a18"/></linearGradient></defs>
+            <text x="97" y="42" text-anchor="middle" fill="#fff" font-size="10">距离</text>
+            <text x="97" y="66" text-anchor="middle" fill="#fff" font-size="22" font-weight="900" font-style="italic">125.75 Km</text>
+            <text x="97" y="94" text-anchor="middle" fill="#fff" font-size="10">时间</text>
+            <text x="97" y="118" text-anchor="middle" fill="#fff" font-size="20" font-weight="900" font-style="italic">06:00:03</text>
+            <path d="M95 142 C85 170, 82 198, 102 216" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <text x="97" y="248" text-anchor="middle" fill="#fff" font-size="12" font-weight="900" font-style="italic">CYCLING MODE</text>
+            <text x="97" y="290" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">样式 1 · 居中落日风</text>
+          </g>
+          <!-- Style 2 -->
+          <g transform="translate(244, 16)">
+            <rect width="194" height="268" rx="16" fill="linear-gradient(180deg,#0f172a,#334155)"/>
+            <rect width="194" height="268" rx="16" fill="#1e293b"/>
+            <text x="176" y="40" text-anchor="end" fill="#fff" font-size="10">距离</text>
+            <text x="176" y="64" text-anchor="end" fill="#fff" font-size="20" font-weight="900" font-style="italic">125.75 Km</text>
+            <text x="176" y="92" text-anchor="end" fill="#fff" font-size="10">平均速度</text>
+            <text x="176" y="116" text-anchor="end" fill="#fff" font-size="20" font-weight="900" font-style="italic">20.9 Km/h</text>
+            <path d="M148 142 C138 170, 134 198, 154 214" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <text x="140" y="248" text-anchor="middle" fill="#fff" font-size="11" font-weight="900" font-style="italic">CYCLING MODE</text>
+            <text x="97" y="290" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">样式 2 · 右对齐夜景风</text>
+          </g>
+          <!-- Style 3 -->
+          <g transform="translate(464, 16)">
+            <rect width="194" height="268" rx="16" fill="url(#p3)"/>
+            <defs><linearGradient id="p3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4f657d"/><stop offset="58%" stop-color="#e6a756"/><stop offset="100%" stop-color="#1c1917"/></linearGradient></defs>
+            <text x="18" y="42" fill="#fff" font-size="10">距离</text>
+            <text x="18" y="66" fill="#fff" font-size="20" font-weight="900" font-style="italic">125.75 Km</text>
+            <text x="18" y="96" fill="#fff" font-size="10">平均速度</text>
+            <text x="18" y="120" fill="#fff" font-size="20" font-weight="900" font-style="italic">20.9 Km/h</text>
+            <path d="M150 32 C140 60, 136 86, 156 102" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <text x="97" y="248" text-anchor="middle" fill="#fff" font-size="12" font-weight="900" font-style="italic">CYCLING MODE</text>
+            <text x="97" y="290" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">样式 3 · 左对齐+右上轨迹</text>
+          </g>
+          <!-- Style 4 -->
+          <g transform="translate(684, 16)">
+            <rect width="194" height="268" rx="16" fill="url(#p4)"/>
+            <defs><linearGradient id="p4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="55%" stop-color="#bef264"/><stop offset="100%" stop-color="#ca8a04"/></linearGradient></defs>
+            <text x="18" y="40" fill="#fff" font-size="12" font-weight="900" font-style="italic">CYCLING MODE</text>
+            <text x="18" y="156" fill="#fff" font-size="10">距离</text>
+            <text x="18" y="180" fill="#fff" font-size="20" font-weight="900" font-style="italic">97.37 Km</text>
+            <text x="18" y="210" fill="#fff" font-size="10">平均速度</text>
+            <text x="18" y="234" fill="#fff" font-size="20" font-weight="900" font-style="italic">21.7 Km/h</text>
+            <text x="97" y="290" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">样式 4 · 田野水印风</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
   <!-- Slide 3: Pattern 2 (Top Headline + Wide Perspective Layered UI + Bottom 3 Metrics) -->
   <section class="slide" id="f2">
     <div class="slide-inner">
@@ -721,6 +1037,7 @@
     </div>
   </section>
 
+
   <!-- Slide 4: Pattern 3 (Left Specs + Right Zoomed Corner-Bracket Focus) -->
   <section class="slide" id="f3">
     <div class="slide-inner">
@@ -760,60 +1077,50 @@
     </div>
   </section>
 
-  <!-- Slide 5: Pattern 4 (Top Headline + Two Large Rounded Feature Cards) -->
+
+  <!-- Slide 5: Pattern 4 (Top Headline + Two Large Rounded Feature Cards for Safety Tools) -->
   <section class="slide" id="f4">
     <div class="slide-inner">
       <div class="layered-head" style="margin:0 0 10px;">
-        <div class="eyebrow-sm">骑行安全与快乐分享</div>
-        <h2>一站式骑行守护与阳光轨迹大片</h2>
-        <p>夜间露营灯/闪光灯双闪与驻车警报守护每一程安全；骑行结束后点击 Cycling 卡片查看街道轨迹地图，一键套用 4 套热门斜体白字照片水印导出分享。</p>
+        <div class="eyebrow-sm">硬件联动骑行守护</div>
+        <h2>后置露营灯双闪 & 驻车防盗警报</h2>
+        <p>夜间与隧道骑行开启后置露营灯/闪光灯双闪提升可见度；沿途临时停靠买水、拍照时开启驻车震动警报，全方位守护骑行安全。</p>
       </div>
 
       <div class="dual-cards-grid">
         <div class="bento-showcase-card">
           <div class="bento-showcase-visual">
-            <svg viewBox="0 0 420 260" aria-label="后置露营灯双闪与驻车警报特写">
+            <svg viewBox="0 0 420 260" aria-label="后置露营灯双闪特写">
               <rect width="420" height="260" rx="14" fill="#fefce8"/>
               <ellipse cx="210" cy="100" rx="145" ry="62" fill="rgba(250, 204, 21, 0.38)"/>
               <rect x="130" y="64" width="160" height="180" rx="24" fill="#ffffff" stroke="rgba(15,23,42,0.12)" stroke-width="2"/>
               <rect x="122" y="24" width="176" height="28" rx="14" fill="#fef3c7" stroke="#f59e0b"/>
               <text x="210" y="42" text-anchor="middle" fill="#b45309" font-size="11.5" font-weight="700">💡 后置露营灯 / 闪光灯双闪中</text>
-              <rect x="148" y="96" width="58" height="54" rx="12" fill="#ff5a2f"/><text x="177" y="128" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">⚡ 双闪</text>
-              <rect x="214" y="96" width="58" height="54" rx="12" fill="#ff5a2f"/><text x="243" y="128" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">🛡 布防</text>
-              <rect x="148" y="162" width="124" height="44" rx="12" fill="#f1f5f9"/><text x="210" y="188" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">🔔 高频数字车铃</text>
+              <rect x="148" y="96" width="124" height="56" rx="12" fill="#ff5a2f"/><text x="210" y="130" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">⚡ 双闪提醒已开启</text>
+              <rect x="148" y="164" width="124" height="44" rx="12" fill="#f1f5f9"/><text x="210" y="190" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">🔔 高频数字车铃</text>
             </svg>
           </div>
-          <h3>后置双闪警示 & 驻车防盗布防</h3>
-          <p>调用机身背部露营灯或闪光灯以「闪-闪-停」节奏充当骑行尾灯；半路停靠可一键开启震动声光警报，随时安心补给。</p>
+          <h3>后置露营灯 / 闪光灯双闪提醒</h3>
+          <p>按「闪-闪-停」（110ms-90ms-110ms-520ms）警示节奏闪烁机身背部光源，夜间与隧道骑行安全加倍。</p>
         </div>
 
         <div class="bento-showcase-card">
           <div class="bento-showcase-visual">
-            <svg viewBox="0 0 420 260" aria-label="地图轨迹与照片水印海报特写">
-              <rect width="420" height="260" rx="14" fill="#e0f2fe"/>
-              <rect x="20" y="18" width="182" height="224" rx="16" fill="#f5f2eb"/>
-              <path d="M30 80 L190 120 M60 32 L160 175" stroke="#e2e5ea" stroke-width="9" fill="none"/>
-              <path d="M74 102 C100 68, 134 74, 144 102 C154 128, 122 135, 110 120" stroke="#22c55e" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-              <rect x="28" y="150" width="166" height="84" rx="14" fill="#fff"/>
-              <text x="40" y="178" fill="#111827" font-size="22" font-weight="900">0.19 <tspan font-size="11" fill="#6b7280">公里</tspan></text>
-              <rect x="140" y="160" width="42" height="20" rx="10" fill="#fde047"/><text x="161" y="174" text-anchor="middle" fill="#111" font-size="10" font-weight="700">分享</text>
-              <text x="40" y="216" fill="#6b7280" font-size="10">最高 31.4 km/h · 晴 26°</text>
-              <rect x="220" y="18" width="180" height="224" rx="16" fill="url(#pGrad2)"/>
-              <defs><linearGradient id="pGrad2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="60%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#16a34a"/></linearGradient></defs>
-              <text x="310" y="54" text-anchor="middle" fill="#fff" font-size="10">距离</text>
-              <text x="310" y="80" text-anchor="middle" fill="#fff" font-size="22" font-weight="900" font-style="italic">125.75 Km</text>
-              <text x="310" y="112" text-anchor="middle" fill="#fff" font-size="10">时间</text>
-              <text x="310" y="136" text-anchor="middle" fill="#fff" font-size="20" font-weight="900" font-style="italic">06:00:03</text>
-              <path d="M308 152 C298 172, 294 190, 312 204" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-              <text x="310" y="228" text-anchor="middle" fill="#fff" font-size="12" font-weight="900" font-style="italic">CYCLING MODE</text>
+            <svg viewBox="0 0 420 260" aria-label="驻车防盗警报与语音播报特写">
+              <rect width="420" height="260" rx="14" fill="#fff1f2"/>
+              <rect x="130" y="26" width="160" height="208" rx="24" fill="#fee2e2" stroke="#ef4444" stroke-width="2.5"/>
+              <rect x="148" y="54" width="124" height="60" rx="12" fill="#ef4444"/><text x="210" y="89" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">🛡 警报触发!</text>
+              <rect x="148" y="128" width="124" height="44" rx="12" fill="#ffffff"/><text x="210" y="154" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">🔊 实时语音播报</text>
+              <rect x="148" y="182" width="124" height="36" rx="10" fill="#ffffff"/><text x="210" y="204" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">🗗 多应用悬浮窗</text>
             </svg>
           </div>
-          <h3>街道轨迹地图 & 4 套照片水印海报</h3>
-          <p>支持查看地图轨迹与水印记录、一键导出 .gpx 文件；可上传个人骑行美照，本地合成 4 种高颜值运动水印海报。</p>
+          <h3>驻车异动警报 & 语音播报</h3>
+          <p>临时离车一键布防，检测到车辆异常晃动立即触发声光警报；骑行中定时语音播报里程与速度，目视前方更安全。</p>
         </div>
       </div>
     </div>
   </section>
+
 
   <!-- Slide 6: Development Challenges -->
   <section class="slide" id="challenges">
@@ -862,6 +1169,7 @@
       </div>
     </div>
   </section>
+
 
   <!-- Slide 7: API Costs -->
   <section class="slide" id="pricing">
@@ -917,5 +1225,6 @@
       </div>
     </div>
   </section>
+
 </body>
 </html>
