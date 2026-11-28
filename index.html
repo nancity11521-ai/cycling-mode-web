@@ -1,0 +1,2716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Cycling Mode · 阳光户外骑行 1:1 Web 交互原型</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --accent: #ff5a2f;
+      --accent-soft: rgba(255, 90, 47, 0.14);
+      --card-dark: rgba(255, 255, 255, 0.86);
+      --card-solid: #ffffff;
+      --pill-dark: rgba(255, 255, 255, 0.84);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --scrollbar-track: #e2e8f0;
+      --scrollbar-thumb: #94a3b8;
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    @supports not (scrollbar-color: auto) {
+      * { scrollbar-width: auto; }
+      *::-webkit-scrollbar { width: 8px; height: 8px; }
+      *::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 4px; }
+      *::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.25), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(250, 204, 21, 0.28), transparent 40%),
+        linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 52%, #fef9c3 100%);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      padding: 24px;
+      flex-wrap: wrap;
+    }
+
+    /* Top-left Showcase Website Entry */
+    .showcase-entry {
+      position: fixed;
+      top: 20px;
+      left: 24px;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.14s, box-shadow 0.14s, background 0.14s;
+    }
+    .showcase-entry:hover {
+      transform: translateY(-1px);
+      background: #ffffff;
+      box-shadow: 0 10px 26px rgba(255, 90, 47, 0.16);
+      color: var(--accent);
+    }
+    .showcase-entry-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff5a2f, #f59e0b);
+    }
+    @media (max-width: 820px) {
+      .showcase-entry {
+        position: static;
+        align-self: flex-start;
+      }
+    }
+
+    /* Left side guide panel */
+    .side-panel {
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .side-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.14);
+      color: #15803d;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .side-panel h1 {
+      font-size: 24px;
+      line-height: 1.3;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .side-panel p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+    .tip-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(15,23,42,0.08);
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 12.5px;
+      color: #334155;
+      box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+    }
+    .tip-list li strong { color: #0f172a; }
+
+    /* Rugged Phone Chassis */
+    .phone-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .side-key {
+      position: absolute;
+      right: -8px;
+      top: 195px;
+      width: 10px;
+      height: 66px;
+      background: linear-gradient(180deg, #ff6a4d, #d9381e);
+      border-radius: 0 6px 6px 0;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(255, 77, 46, 0.45);
+      transition: transform 0.12s;
+    }
+    .side-key:active, .side-key.holding {
+      transform: translateX(-2px);
+      box-shadow: 0 0 22px rgba(255, 190, 11, 0.9);
+      background: linear-gradient(180deg, #ffd000, #ff4d2e);
+    }
+    .side-key-label {
+      position: absolute;
+      right: -116px;
+      top: 214px;
+      font-size: 11px;
+      color: #ff7a63;
+      background: rgba(255, 77, 46, 0.12);
+      border: 1px solid rgba(255, 77, 46, 0.35);
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .phone-bezel {
+      width: 376px;
+      height: 780px;
+      background: linear-gradient(145deg, #2d313b, #17191f 40%, #101216);
+      border-radius: 44px;
+      padding: 13px;
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.75),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.08),
+        inset 0 0 0 5px #0b0d11;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Rear Camping Light / Dual Flashlight Strobe Aura */
+    .rear-flash-aura {
+      position: absolute;
+      top: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 440px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 236, 179, 0.95) 0%, rgba(255, 193, 7, 0.55) 36%, rgba(255, 77, 46, 0.18) 62%, transparent 76%);
+      filter: blur(18px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.06s ease-out;
+    }
+    .rear-flash-aura.lit {
+      opacity: 1;
+    }
+    .rear-flash-badge {
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 190, 11, 0.16);
+      border: 1px solid rgba(255, 190, 11, 0.55);
+      color: #ffd54f;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 2;
+      box-shadow: 0 0 16px rgba(255, 190, 11, 0.25);
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 33px;
+      overflow: hidden;
+      position: relative;
+      background: #e0f2fe;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Sunny Outdoor Alpine Wallpaper */
+    .wallpaper {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 72% 24%, rgba(254, 240, 138, 0.85), transparent 42%),
+        linear-gradient(180deg, #38bdf8 0%, #93c5fd 30%, #fef9c3 55%, #bbf7d0 78%, #4ade80 100%);
+    }
+    .wallpaper svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Status Bar */
+    .status-bar {
+      position: relative;
+      z-index: 32;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      transition: color 0.15s;
+    }
+    .status-bar.light-surface {
+      color: #0f172a;
+    }
+    .status-bar.light-surface .signal-bars span {
+      background: #0f172a;
+    }
+    .status-bar.light-surface .battery-cap {
+      background: rgba(15, 23, 42, 0.45);
+    }
+    .camera-punch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #07080a;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .status-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+    }
+    .signal-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 1.5px;
+      height: 10px;
+    }
+    .signal-bars span {
+      width: 2.5px;
+      background: #fff;
+      border-radius: 1px;
+    }
+    .signal-bars span:nth-child(1) { height: 3px; }
+    .signal-bars span:nth-child(2) { height: 5px; }
+    .signal-bars span:nth-child(3) { height: 7.5px; }
+    .signal-bars span:nth-child(4) { height: 10px; opacity: 0.4; }
+    .battery-wrap {
+      display: inline-flex;
+      align-items: center;
+    }
+    .battery-pill {
+      background: #f5c518;
+      color: #111;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 10px;
+      line-height: 1.2;
+    }
+    .battery-cap {
+      width: 2px;
+      height: 6px;
+      background: rgba(255,255,255,0.65);
+      border-radius: 0 1px 1px 0;
+      margin-left: 1px;
+    }
+
+    /* Launcher Top Bar */
+    .top-bar {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 16px;
+    }
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--pill-dark);
+      backdrop-filter: blur(10px);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: 0 4px 12px rgba(15,23,42,0.08);
+    }
+    .top-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .circle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.9);
+      background: var(--pill-dark);
+      backdrop-filter: blur(10px);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(15,23,42,0.08);
+    }
+    .circle-btn:hover { background: #ffffff; }
+
+    /* Main Content Area */
+    .screen-body {
+      position: relative;
+      z-index: 4;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Page 1: Launcher Home */
+    .page-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 0 16px;
+      overflow-y: auto;
+    }
+    .hidden { display: none !important; }
+
+    .clock-block {
+      text-align: center;
+      margin: 12px 0 36px;
+    }
+    .clock-time {
+      font-size: 68px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      line-height: 1.45;
+      color: #ffffff;
+      text-shadow: 0 4px 18px rgba(14, 116, 144, 0.35);
+    }
+    .clock-hour-second { color: #f5c518; }
+    .clock-colon { color: #ffffff; }
+    .clock-date {
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.92);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    /* Bento 3-card Widgets */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      height: 168px;
+      margin-bottom: 26px;
+    }
+    .card {
+      background: var(--card-dark);
+      backdrop-filter: blur(16px);
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.92);
+      padding: 13px;
+      color: var(--text-primary);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    .card-clickable { cursor: pointer; transition: transform 0.14s, background 0.14s; }
+    .card-clickable:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.96); }
+
+    .cycling-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cycling-card-title { font-size: 16px; font-weight: 700; }
+    .recent-label { font-size: 10.5px; color: var(--text-secondary); margin-bottom: 5px; }
+    .recent-metrics {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .metric-big { font-size: 19px; font-weight: 800; line-height: 1.1; }
+    .metric-unit { font-size: 10px; color: var(--text-secondary); }
+
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .start-card {
+      flex: 0.46;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10px 13px;
+    }
+    .start-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .start-arrow { color: var(--accent); font-size: 18px; font-weight: 900; }
+    .start-sub { font-size: 10.5px; color: var(--text-secondary); margin-top: 2px; }
+
+    .weather-card {
+      flex: 0.54;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 13px;
+    }
+    .weather-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .weather-cond { color: var(--accent); font-size: 10px; font-weight: 700; }
+    .weather-temp { font-size: 21px; font-weight: 800; line-height: 1.1; }
+    .weather-hours { display: flex; gap: 10px; font-size: 10px; text-align: center; align-items: flex-end; }
+    .weather-hour-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-weight: 600;
+    }
+    .weather-foot { font-size: 10px; color: var(--text-secondary); display: flex; align-items: center; gap: 4px; }
+
+    /* 4x2 App Grid */
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px 10px;
+      margin-bottom: auto;
+    }
+    .app-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .app-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.22);
+      transition: transform 0.12s;
+      overflow: hidden;
+      position: relative;
+    }
+    .app-icon svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+    .app-item:hover .app-icon { transform: scale(1.06); }
+    .app-label {
+      font-size: 10.5px;
+      color: #fff;
+      text-align: center;
+      max-width: 70px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+    }
+
+    /* Pagination + Dock */
+    .dock-area {
+      position: relative;
+      z-index: 5;
+      padding: 6px 22px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .home-indicator {
+      width: 116px;
+      height: 4.5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      margin-top: 8px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    }
+    .page-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      border: none;
+      cursor: pointer;
+    }
+    .dot.active {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+    }
+    .dock-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+    }
+    .dock-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      border: none;
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.22);
+      transition: transform 0.12s;
+    }
+    .dock-btn:hover { transform: scale(1.06); }
+    .dock-btn svg { width: 30px; height: 30px; display: block; }
+
+    /* Built-in Cycling Tracker View */
+    .tracker-view {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      background: #f4f7f5;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      padding: 36px 16px 16px;
+      transition: background 0.25s;
+    }
+    .tracker-view.alarm-active {
+      background: #fee2e2;
+    }
+    .tracker-view.dual-flash-border {
+      box-shadow: inset 0 0 0 4px #ffbe0b;
+    }
+    .tracker-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .back-btn {
+      background: none;
+      border: none;
+      color: #0f172a;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .gnss-pill {
+      font-size: 11px;
+      background: #dcfce7;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: #15803d;
+      font-weight: 700;
+    }
+    .speed-hero {
+      background: var(--card-solid);
+      border-radius: 22px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 10px;
+      border: 1px solid rgba(15,23,42,0.06);
+      box-shadow: 0 6px 18px rgba(15,23,42,0.05);
+    }
+    .speed-status { font-size: 12px; color: var(--text-secondary); }
+    .speed-status.paused { color: var(--accent); font-weight: 700; }
+    .speed-value { font-size: 62px; font-weight: 900; line-height: 1.05; margin: 4px 0; }
+    .speed-unit { font-size: 13px; color: var(--text-secondary); }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .metric-box {
+      background: var(--card-solid);
+      border-radius: 15px;
+      padding: 10px 12px;
+    }
+    .metric-box .lbl { font-size: 11px; color: var(--text-secondary); }
+    .metric-box .val { font-size: 19px; font-weight: 800; margin-top: 2px; }
+    .metric-box .unit { font-size: 11px; color: var(--text-secondary); font-weight: 400; margin-left: 3px; }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: auto;
+    }
+    .tool-chip {
+      background: var(--card-solid);
+      border: 1px solid rgba(15,23,42,0.08);
+      border-radius: 14px;
+      padding: 9px 6px;
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 3px 10px rgba(15,23,42,0.04);
+    }
+    .tool-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .tracker-controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .primary-btn {
+      flex: 1;
+      height: 48px;
+      border-radius: 16px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .secondary-btn {
+      flex: 1;
+      height: 48px;
+      border-radius: 16px;
+      border: 1px solid rgba(15,23,42,0.1);
+      background: #e2e8f0;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Anti-Mistouch Touch-Blocking Shield */
+    .lock-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: transparent;
+      box-shadow: inset 0 0 0 2.5px rgba(255, 77, 46, 0.65);
+      border-radius: 33px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 18px 16px 76px;
+      cursor: not-allowed;
+    }
+    .lock-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(15, 17, 23, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 77, 46, 0.55);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      pointer-events: none;
+    }
+
+    /* Floating Mini-Window (Overlay Demo) */
+    .floating-pip {
+      position: absolute;
+      top: 90px;
+      left: 16px;
+      z-index: 35;
+      background: rgba(23, 25, 30, 0.94);
+      border: 1.5px solid var(--accent);
+      border-radius: 16px;
+      padding: 8px 12px;
+      cursor: grab;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.5);
+    }
+    .floating-pip .pip-spd { font-size: 15px; font-weight: 800; color: #fff; }
+    .floating-pip .pip-dst { font-size: 11px; color: var(--text-secondary); }
+
+    /* Page 2: 6 Cycling Tool Widgets + History & Handbook */
+    .page2-widgets-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .widget-tile {
+      background: var(--card-dark);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.92);
+      border-radius: 18px;
+      padding: 12px 13px;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 82px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+      transition: transform 0.14s, background 0.14s, border-color 0.14s;
+    }
+    .widget-tile:hover { transform: translateY(-1px); background: #ffffff; }
+    .widget-tile.active {
+      background: #fff7ed;
+      border-color: var(--accent);
+    }
+    .widget-tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .widget-tile-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #0f172a;
+      display: grid;
+      place-items: center;
+    }
+    .widget-tile.active .widget-tile-icon {
+      background: var(--accent);
+      color: #fff;
+    }
+    .widget-tile-state {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .widget-tile.active .widget-tile-state {
+      color: #c2410c;
+    }
+    .widget-tile-title {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .widget-empty-slot {
+      border: 1.5px dashed rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.03);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 82px;
+      height: 100%;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .widget-empty-slot:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.4);
+      color: #fff;
+    }
+    .widget-pressing {
+      transform: scale(0.96) !important;
+      opacity: 0.88;
+    }
+
+    /* Page 2: History & Handbook */
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--card-dark);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      padding-bottom: 8px;
+    }
+    .mini-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .mini-btn {
+      border: none;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Native Modal Dialogs */
+    dialog {
+      margin: auto;
+      border: 1px solid rgba(15,23,42,0.1);
+      border-radius: 22px;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 18px;
+      width: min(340px, 90vw);
+      max-height: 82vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(15,23,42,0.2);
+    }
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    .dialog-title { font-size: 16px; font-weight: 800; margin-bottom: 10px; }
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .dialog-btn {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .dialog-btn.primary { background: var(--accent); color: #ffffff; }
+    .poster-canvas {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      margin-top: 8px;
+    }
+    .toast {
+      position: absolute;
+      bottom: 88px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: rgba(20, 22, 28, 0.95);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* Ride Detail Map View (from Cycling Widget) */
+    .ride-map-view {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      background: #f5f2eb;
+      color: #111827;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .map-topbar {
+      background: #ffffff;
+      padding: 36px 14px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      z-index: 2;
+    }
+    .map-back-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: #111827;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+    .map-back-btn:hover { background: rgba(0,0,0,0.05); }
+    .map-tabs {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-right: 32px;
+    }
+    .map-tab-btn {
+      position: relative;
+      border: none;
+      background: transparent;
+      font-size: 15px;
+      font-weight: 500;
+      color: #8c93a0;
+      cursor: pointer;
+      padding: 4px 2px 6px;
+    }
+    .map-tab-btn.active {
+      color: #111827;
+      font-weight: 700;
+    }
+    .map-tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      bottom: 0;
+      height: 3px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+    .map-stage {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .map-svg-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .map-summary-card {
+      position: relative;
+      z-index: 2;
+      margin: 0 12px 18px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 16px 16px 14px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+    }
+    .map-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .map-dist-num {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1;
+      color: #111827;
+      letter-spacing: -0.5px;
+    }
+    .map-dist-unit {
+      font-size: 13px;
+      color: #6b7280;
+      margin-left: 4px;
+      font-weight: 500;
+    }
+    .map-share-btn {
+      border: none;
+      background: #fde047;
+      color: #111827;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .map-share-btn:hover { background: #facc15; }
+    .map-mode-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+    .map-metrics-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .map-metric-box {
+      background: #f3f4f6;
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .map-metric-lbl {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-bottom: 3px;
+    }
+    .map-metric-val {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #111827;
+    }
+    .map-card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: #9ca3af;
+    }
+    .watermark-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #f3f4f6;
+    }
+    .watermark-item {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+  </style>
+</head>
+<body>
+
+  <a class="showcase-entry" href="showcase.html">
+    <span class="showcase-entry-dot"></span>
+    <span>☀️ 功能详情与技术方案网站 →</span>
+  </a>
+
+  <aside class="side-panel">
+    <span class="side-badge">☀️ 户外阳光骑行 1:1 交互原型</span>
+    <h1>骑行专属桌面 & 内置骑行模块</h1>
+    <p>完全在浏览器中运行的 1:1 交互原型，你可以直接点击屏幕内的各个卡片、App 图标与机身右侧橙色实体快捷键体验完整流程。</p>
+    <ul class="tip-list">
+      <li><strong>右侧橙色实体键</strong>：一键进入/退出骑行码表</li>
+      <li><strong>Start cycling 卡片</strong>：开启内置骑行记录（含实时模拟速度、自动暂停、数字车铃、双闪、防误触雨盾模式、驻车警报）</li>
+      <li><strong>Google Maps / Komoot / Strava</strong>：点击可体验“多应用悬浮窗”联动效果</li>
+      <li><strong>第 2 页 / Cycling 卡片</strong>：查看骑行历史、生成高清海报图片、导出真实 <code>.gpx</code> 文件与离线应急手册</li>
+    </ul>
+  </aside>
+
+  <main class="phone-stage">
+    <div class="rear-flash-aura" id="rearFlashAura" aria-hidden="true"></div>
+    <div class="rear-flash-badge hidden" id="rearFlashBadge">💡 后置露营灯 / 闪光灯双闪中</div>
+    <button class="side-key" id="physicalShortcutBtn" title="实体快捷按键：进入骑行码表"></button>
+    <span class="side-key-label">← 实体快捷键</span>
+
+    <div class="phone-bezel">
+      <div class="phone-screen" id="phoneScreen">
+        <!-- Sunny Outdoor Wallpaper -->
+        <div class="wallpaper">
+          <svg viewBox="0 0 360 760" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 360 L75 285 L145 328 L220 255 L295 305 L360 272 L360 760 L0 760 Z" fill="rgba(74, 222, 128, 0.55)" />
+            <path d="M0 430 L110 382 L205 426 L310 370 L360 398 L360 760 L0 760 Z" fill="rgba(22, 163, 74, 0.72)" />
+            <rect x="0" y="420" width="360" height="340" fill="url(#bottomFade)" />
+            <defs>
+              <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(21,128,61,0)" />
+                <stop offset="100%" stop-color="rgba(20,83,45,0.68)" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+          <span id="statusTime">19:07</span>
+          <div class="camera-punch"></div>
+          <div class="status-right">
+            <span class="signal-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+            <span>4G</span>
+            <span class="battery-wrap"><span class="battery-pill">41</span><span class="battery-cap"></span></span>
+          </div>
+        </div>
+
+        <!-- Launcher Top Bar -->
+        <header class="top-bar">
+          <div class="mode-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff4d2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="5.5" cy="17.5" r="3.5"/>
+              <circle cx="18.5" cy="17.5" r="3.5"/>
+              <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/>
+            </svg>
+            <span>Cycling mode</span>
+          </div>
+          <div class="top-actions">
+            <button class="circle-btn" id="customizeBtn" aria-label="自定义桌面">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+            </button>
+            <button class="circle-btn" id="exitModeBtn" aria-label="退出骑行模式">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Main Pages -->
+        <div class="screen-body">
+          <!-- Page 1: 1:1 Launcher Home -->
+          <section class="page-view" id="pageHome">
+            <div class="clock-block">
+              <div class="clock-time" id="bigClock">11<span class="clock-colon">:</span>56</div>
+              <div class="clock-date" id="bigDate">Thursday, October 22nd</div>
+            </div>
+
+            <div class="bento-grid">
+              <div class="card card-clickable cycling-card" id="recentRideCard">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div class="cycling-card-title">Cycling</div>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff4d2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 17c3-4 6-4 9-1s6 2 9-3"/>
+                    <circle cx="3" cy="17" r="2" fill="#ff4d2e"/>
+                    <circle cx="21" cy="13" r="2" fill="#ff4d2e"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="recent-label">the most recent</div>
+                  <div class="recent-metrics">
+                    <div>
+                      <div class="metric-big" id="recentDistVal">0.19</div>
+                      <div class="metric-unit">kilometer</div>
+                    </div>
+                    <div>
+                      <div class="metric-big" id="recentDurVal">00:29</div>
+                      <div class="metric-unit">duration</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="right-col">
+                <div class="card card-clickable start-card" id="startCyclingCard">
+                  <div class="start-row">
+                    <span>Start cycling</span>
+                    <span class="start-arrow" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                      </svg>
+                    </span>
+                  </div>
+                  <div class="start-sub">Start a new itinerary</div>
+                </div>
+
+                <div class="card weather-card" id="weatherCard">
+                  <div class="weather-top">
+                    <div>
+                      <div class="weather-cond">Clear</div>
+                      <div class="weather-temp">26°</div>
+                    </div>
+                    <div class="weather-hours">
+                      <div class="weather-hour-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <circle cx="12" cy="12" r="5" fill="#ffb800"/>
+                          <g stroke="#ffb800" stroke-width="2" stroke-linecap="round">
+                            <line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/>
+                            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/>
+                            <line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/>
+                            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/>
+                          </g>
+                        </svg>
+                        <span>28°</span>
+                      </div>
+                      <div class="weather-hour-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <circle cx="15" cy="8" r="4" fill="#ffb800"/>
+                          <path d="M7 18h10a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 6.5 11 3.5 3.5 0 0 0 7 18z" fill="#e2e8f0"/>
+                        </svg>
+                        <span>25°</span>
+                      </div>
+                      <div class="weather-hour-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M20.35 15.65A8.5 8.5 0 0 1 8.35 3.65a8.5 8.5 0 1 0 12 12z" fill="#facc15"/>
+                        </svg>
+                        <span>22°</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="weather-foot">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
+                    </svg>
+                    <span>UV Low · Wind 8 km/h</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="app-grid" id="appGrid"></div>
+          </section>
+
+          <!-- Page 2: 6 Cycling Tool Widgets + Ride History & Emergency Handbook -->
+          <section class="page-view hidden" id="pageTools">
+            <div class="page2-widgets-grid" id="page2Widgets">
+              <button class="widget-tile" id="wBellBtn">
+                <div class="widget-tile-top">
+                  <span class="widget-tile-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  </span>
+                  <span class="widget-tile-state">点击鸣响</span>
+                </div>
+                <div class="widget-tile-title">数字车铃</div>
+              </button>
+
+              <button class="widget-tile" id="wFlashBtn">
+                <div class="widget-tile-top">
+                  <span class="widget-tile-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  </span>
+                  <span class="widget-tile-state" id="wFlashState">已关闭</span>
+                </div>
+                <div class="widget-tile-title">双闪提醒</div>
+              </button>
+
+              <button class="widget-tile" id="wAlarmBtn">
+                <div class="widget-tile-top">
+                  <span class="widget-tile-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  </span>
+                  <span class="widget-tile-state" id="wAlarmState">未布防</span>
+                </div>
+                <div class="widget-tile-title">驻车警报</div>
+              </button>
+
+              <button class="widget-tile" id="wPipBtn">
+                <div class="widget-tile-top">
+                  <span class="widget-tile-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1" fill="currentColor"/></svg>
+                  </span>
+                  <span class="widget-tile-state" id="wPipState">已关闭</span>
+                </div>
+                <div class="widget-tile-title">悬浮窗</div>
+              </button>
+
+              <button class="widget-tile active" id="wVoiceBtn">
+                <div class="widget-tile-top">
+                  <span class="widget-tile-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  </span>
+                  <span class="widget-tile-state" id="wVoiceState">已开启</span>
+                </div>
+                <div class="widget-tile-title">语音播报</div>
+              </button>
+
+              <button class="widget-tile" id="wLockBtn">
+                <div class="widget-tile-top">
+                  <span class="widget-tile-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  </span>
+                  <span class="widget-tile-state" id="wLockState">未锁定</span>
+                </div>
+                <div class="widget-tile-title">防误触雨盾模式</div>
+              </button>
+            </div>
+
+            <div class="seg-tabs">
+              <button class="seg-btn active" id="tabHistoryBtn">骑行记录 & 海报</button>
+              <button class="seg-btn" id="tabHandbookBtn">户外应急手册</button>
+            </div>
+            <div class="list-stack" id="toolsList"></div>
+          </section>
+        </div>
+
+        <!-- Bottom Pagination + Dock -->
+        <footer class="dock-area">
+          <div class="page-dots">
+            <button class="dot active" id="dot0" aria-label="桌面主页"></button>
+            <button class="dot" id="dot1" aria-label="记录与手册"></button>
+          </div>
+          <div class="dock-row">
+            <button class="dock-btn" style="background:linear-gradient(145deg,#34d37d,#1e9e56)" data-dock="电话拨号" aria-label="电话拨号">
+              <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+                <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+              </svg>
+            </button>
+            <button class="dock-btn" style="background:linear-gradient(145deg,#ff5e6c,#e63244)" data-dock="骑行音乐" aria-label="骑行音乐">
+              <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+                <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/>
+              </svg>
+            </button>
+            <button class="dock-btn" style="background:linear-gradient(145deg,#5b667a,#353c49)" data-dock="户外相机" aria-label="户外相机">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7a2 2 0 0 1 2-2h2l1.5-2h5L16 5h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z" fill="#e2e8f0"/>
+                <circle cx="12" cy="12.5" r="4.2" fill="#1e293b"/>
+                <circle cx="12" cy="12.5" r="2.5" fill="#38bdf8"/>
+                <circle cx="11" cy="11.5" r="0.8" fill="#fff"/>
+                <circle cx="17.5" cy="8" r="0.9" fill="#ef4444"/>
+              </svg>
+            </button>
+            <button class="dock-btn" style="background:linear-gradient(145deg,#3b9eff,#1a6fd4)" data-dock="离线导航" aria-label="离线导航">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.8" fill="rgba(255,255,255,0.14)"/>
+                <polygon points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5" fill="#fff"/>
+                <polygon points="15.5,8.5 13.5,13.5 10.5,10.5" fill="#ff5252"/>
+              </svg>
+            </button>
+          </div>
+          <div class="home-indicator" aria-hidden="true"></div>
+        </footer>
+
+        <!-- Built-in Cycling Tracker View -->
+        <section class="tracker-view hidden" id="trackerView">
+          <div class="tracker-header">
+            <button class="back-btn" id="trackerBackBtn">← 骑行码表</button>
+            <span class="gnss-pill" id="gnssStatus">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:3px;" aria-hidden="true">
+                <path d="M13 7 9 3 5 7l4 4"/><path d="m17 11 4 4-4 4-4-4"/><path d="m8 12 4 4 6-6-4-4Z"/><path d="m16 8 3-3"/><path d="M9 21a6 6 0 0 0-6-6"/>
+              </svg>GNSS 12星
+            </span>
+          </div>
+
+          <div class="speed-hero">
+            <div class="speed-status" id="rideStatusText">准备就绪（点击下方开始）</div>
+            <div class="speed-value" id="liveSpeedVal">0.0</div>
+            <div class="speed-unit">km/h</div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box"><div class="lbl">骑行距离</div><div class="val" id="liveDistVal">0.00<span class="unit">km</span></div></div>
+            <div class="metric-box"><div class="lbl">骑行时长</div><div class="val" id="liveDurVal">00:00</div></div>
+            <div class="metric-box"><div class="lbl">平均速度</div><div class="val" id="liveAvgVal">0.0<span class="unit">km/h</span></div></div>
+            <div class="metric-box"><div class="lbl">最高速度</div><div class="val" id="liveMaxVal">0.0<span class="unit">km/h</span></div></div>
+            <div class="metric-box"><div class="lbl">累计爬升</div><div class="val" id="liveEleVal">0<span class="unit">m</span></div></div>
+            <div class="metric-box"><div class="lbl">卡路里</div><div class="val" id="liveCalVal">0<span class="unit">kcal</span></div></div>
+          </div>
+
+          <div class="tools-grid">
+            <button class="tool-chip" id="bellBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span>数字车铃</span>
+            </button>
+            <button class="tool-chip" id="flashBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>双闪提醒</span>
+            </button>
+            <button class="tool-chip" id="alarmBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span id="alarmLbl">驻车警报</span>
+            </button>
+            <button class="tool-chip" id="pipBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1" fill="currentColor"/></svg>
+              <span>悬浮窗</span>
+            </button>
+            <button class="tool-chip active" id="voiceBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <span>语音播报</span>
+            </button>
+            <button class="tool-chip" id="lockBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span style="font-size:10.5px;">防误触雨盾模式</span>
+            </button>
+          </div>
+
+          <div class="tracker-controls" id="trackerControls">
+            <button class="primary-btn" id="startRideBtn">▶ 开始模拟骑行</button>
+          </div>
+        </section>
+
+        <!-- Anti-mistouch Touch-Blocking Shield -->
+        <div class="lock-overlay hidden" id="lockOverlay">
+          <div class="lock-banner" id="lockBanner">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ff4d2e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span id="lockBannerText">防误触雨盾模式 · 长按右侧实体键 1 秒解锁 →</span>
+          </div>
+        </div>
+
+        <!-- Ride Detail Map View (from Cycling Widget) -->
+        <section class="ride-map-view hidden" id="rideMapView">
+          <div class="map-topbar">
+            <button class="map-back-btn" id="rideMapBackBtn" aria-label="返回桌面">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="map-tabs">
+              <button class="map-tab-btn active" id="mapTabTrackBtn">地图轨迹</button>
+              <button class="map-tab-btn" id="mapTabWatermarkBtn">水印记录</button>
+            </div>
+            <div style="width:32px;"></div>
+          </div>
+
+          <div class="map-stage" id="mapTrackStage">
+            <svg class="map-svg-bg" viewBox="0 0 360 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="360" height="680" fill="#f5f2eb"/>
+              <!-- Building blocks -->
+              <rect x="28" y="40" width="95" height="68" rx="6" fill="#ebe7de"/>
+              <rect x="148" y="34" width="110" height="82" rx="8" fill="#ebe7de"/>
+              <rect x="280" y="60" width="66" height="90" rx="6" fill="#ebe7de"/>
+              <rect x="36" y="160" width="88" height="95" rx="8" fill="#e8e4da"/>
+              <rect x="150" y="170" width="98" height="78" rx="8" fill="#e8e4da"/>
+              <rect x="275" y="190" width="72" height="110" rx="6" fill="#ebe7de"/>
+              <rect x="22" y="310" width="90" height="88" rx="8" fill="#e1ecd8"/>
+              <rect x="165" y="310" width="108" height="84" rx="8" fill="#ebe7de"/>
+              <!-- Main roads -->
+              <path d="M-10 70 L370 140" stroke="#e0e3e8" stroke-width="14" fill="none"/>
+              <path d="M240 -10 L365 240" stroke="#dfe3e8" stroke-width="18" fill="none"/>
+              <path d="M-10 210 L130 480" stroke="#dfe3e8" stroke-width="16" fill="none"/>
+              <path d="M-10 385 L370 220" stroke="#dfe3e8" stroke-width="16" fill="none"/>
+              <!-- Secondary streets -->
+              <path d="M40 120 L260 175" stroke="#ffffff" stroke-width="8" fill="none"/>
+              <path d="M120 35 L95 330" stroke="#ffffff" stroke-width="8" fill="none"/>
+              <path d="M250 110 L185 360" stroke="#ffffff" stroke-width="8" fill="none"/>
+              <path d="M110 280 L340 420" stroke="#ffffff" stroke-width="9" fill="none"/>
+              <!-- Street & POI labels -->
+              <text x="16" y="60" font-size="10" fill="#8b8f96" transform="rotate(10 16 60)">龙华人民路</text>
+              <text x="140" y="142" font-size="10" fill="#8b8f96" transform="rotate(14 140 142)">天英西街</text>
+              <text x="278" y="212" font-size="10" fill="#8b8f96" transform="rotate(-22 278 212)">中梅路</text>
+              <circle cx="155" cy="96" r="5" fill="#6b7280"/><text x="102" y="99" font-size="10" fill="#525866">安宏基天曜府</text>
+              <circle cx="242" cy="182" r="5" fill="#6b7280"/><text x="172" y="185" font-size="10" fill="#525866">华业玫瑰四季</text>
+              <circle cx="132" cy="272" r="6" fill="#3b82f6"/><text x="142" y="276" font-size="10" fill="#3b82f6" font-weight="600">中国海油宝新加油站</text>
+              <circle cx="212" cy="348" r="5" fill="#92400e"/><text x="221" y="352" font-size="10" fill="#78350f">深圳市格致中学</text>
+              <!-- Cycling GPS Track Polyline -->
+              <path d="M118 228 C142 192, 165 186, 188 194 C210 202, 224 224, 210 246 C198 264, 174 260, 162 248" stroke="#22c55e" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <!-- Green Start/Location Pin -->
+              <circle cx="188" cy="194" r="10" fill="rgba(34,197,94,0.22)"/>
+              <circle cx="188" cy="194" r="5.5" fill="#22c55e" stroke="#fff" stroke-width="2"/>
+            </svg>
+
+            <div class="map-summary-card">
+              <div class="map-card-top">
+                <div>
+                  <span class="map-dist-num" id="mapDistVal">0.19</span><span class="map-dist-unit">公里</span>
+                </div>
+                <button class="map-share-btn" id="mapShareBtn">分享</button>
+              </div>
+              <div class="map-mode-row">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/>
+                  <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/>
+                </svg>
+                <span>骑行模式</span>
+                <span id="mapDurVal" style="margin-left:4px;font-weight:700;">00:29</span>
+              </div>
+              <div class="map-metrics-row">
+                <div class="map-metric-box">
+                  <div class="map-metric-lbl">最高速度</div>
+                  <div class="map-metric-val" id="mapMaxVal">31.4 km/h</div>
+                </div>
+                <div class="map-metric-box">
+                  <div class="map-metric-lbl">平均速度</div>
+                  <div class="map-metric-val" id="mapAvgVal">23.6 km/h</div>
+                </div>
+              </div>
+              <div class="map-card-foot">
+                <span id="mapDateVal">2026年11月28日 11:25</span>
+                <span style="display:inline-flex;align-items:center;gap:4px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="15" cy="8" r="4" fill="#fbbf24"/>
+                    <path d="M7 18h10a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 6.5 11 3.5 3.5 0 0 0 7 18z" fill="#cbd5e1"/>
+                  </svg>
+                  晴 26°
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="watermark-list hidden" id="mapWatermarkStage"></div>
+        </section>
+
+        <!-- Floating Mini-Window Overlay -->
+        <div class="floating-pip hidden" id="floatingPip">
+          <div class="pip-spd" id="pipSpeed">0.0 km/h</div>
+          <div class="pip-dst" id="pipDist">0.00 km · 悬浮窗</div>
+        </div>
+
+        <div class="toast hidden" id="toastEl"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Native Modal: Customize App Grid -->
+  <dialog id="customizeDialog" aria-labelledby="customizeTitle" closedby="any">
+    <h2 class="dialog-title" id="customizeTitle">自定义骑行桌面快捷方式</h2>
+    <p style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">点击可切换显示模式或重置默认 8 个骑行应用：</p>
+    <div id="customizeList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    <div class="dialog-actions">
+      <button class="dialog-btn" id="resetAppsBtn">恢复默认</button>
+      <button class="dialog-btn primary" command="close" commandfor="customizeDialog" autofocus>完成</button>
+    </div>
+  </dialog>
+
+  <!-- Native Modal: Exit Confirmation -->
+  <dialog id="exitDialog" aria-labelledby="exitTitle" closedby="any">
+    <h2 class="dialog-title" id="exitTitle">退出骑行专属桌面？</h2>
+    <p style="font-size:13px;color:var(--text-secondary);">在真机上将切回系统默认桌面；当前网页演示中可保留在骑行模式继续体验。</p>
+    <div class="dialog-actions">
+      <button class="dialog-btn" command="close" commandfor="exitDialog" autofocus>留在骑行模式</button>
+      <button class="dialog-btn primary" id="confirmExitBtn">模拟退出</button>
+    </div>
+  </dialog>
+
+  <!-- Native Modal: Poster Preview -->
+  <dialog id="posterDialog" aria-labelledby="posterTitle" closedby="any">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h2 class="dialog-title" id="posterTitle" style="margin-bottom:0;">个性化骑行海报</h2>
+      <label class="mini-btn" style="cursor:pointer;">
+        📷 换照片
+        <input type="file" id="posterBgInput" accept="image/*" style="display:none;" />
+      </label>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px;" id="posterStyleTabs">
+      <button class="mini-btn" data-pstyle="0" style="background:var(--accent);color:#fff;font-weight:700;">样式 1</button>
+      <button class="mini-btn" data-pstyle="1">样式 2</button>
+      <button class="mini-btn" data-pstyle="2">样式 3</button>
+      <button class="mini-btn" data-pstyle="3">样式 4</button>
+    </div>
+    <canvas id="posterCanvas" width="720" height="960" class="poster-canvas"></canvas>
+    <div class="dialog-actions">
+      <button class="dialog-btn" command="close" commandfor="posterDialog">关闭</button>
+      <button class="dialog-btn primary" id="downloadPosterBtn" autofocus>下载海报 PNG</button>
+    </div>
+  </dialog>
+
+  <!-- Native Modal: Edit / Replace / Remove Widget -->
+  <dialog id="widgetEditDialog" aria-labelledby="widgetEditTitle">
+    <h2 class="dialog-title" id="widgetEditTitle">管理桌面小部件</h2>
+    <p style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">选择要更换的功能小部件，或将当前小部件从桌面移除：</p>
+    <div id="widgetReplaceGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"></div>
+    <div class="dialog-actions" style="justify-content:space-between;">
+      <button class="dialog-btn" id="removeWidgetBtn" style="background:#5c1d1d;color:#ffb4b4;">移除小部件</button>
+      <div style="display:flex;gap:8px;">
+        <button class="dialog-btn" id="resetWidgetsBtn">恢复默认</button>
+        <button class="dialog-btn primary" command="close" commandfor="widgetEditDialog" autofocus>取消</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // Fallback for browsers without dialog closedby="any"
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const outside = (e, d) => {
+        const r = d.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      for (const d of document.querySelectorAll('dialog[closedby="any"]')) {
+        let downOut = false;
+        d.addEventListener("pointerdown", (e) => { downOut = outside(e, d); });
+        d.addEventListener("pointerup", (e) => { if (downOut && outside(e, d)) d.close(); });
+      }
+    }
+
+    const defaultApps = [
+      {
+        label: "Google Maps",
+        color: "#ffffff",
+        svg: `<svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 4c-8.3 0-15 6.7-15 15 0 10.6 15 25 15 25s15-14.4 15-25c0-8.3-6.7-15-15-15z" fill="#34a853"/>
+          <path d="M24 4c-8.3 0-15 6.7-15 15 0 3.7 1.6 7.8 4.1 11.7L24 19V4z" fill="#ea4335"/>
+          <path d="M24 4v15l10.9 11.7C37.4 26.8 39 22.7 39 19c0-8.3-6.7-15-15-15z" fill="#4285f4"/>
+          <path d="M13.1 30.7C16.7 36.2 24 44 24 44s7.3-7.8 10.9-13.3L24 19 13.1 30.7z" fill="#fbbc04"/>
+          <circle cx="24" cy="19" r="5.5" fill="#fff"/>
+        </svg>`
+      },
+      {
+        label: "Komoot",
+        color: "linear-gradient(145deg,#76b82a,#568f19)",
+        svg: `<svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="17" fill="none" stroke="#fff" stroke-width="3.2"/>
+          <path d="M11 31l8-11 5.5 6.5L31 18l6 13z" fill="#fff"/>
+          <circle cx="24" cy="24" r="3" fill="#76b82a"/>
+        </svg>`
+      },
+      {
+        label: "Strava",
+        color: "linear-gradient(145deg,#ff5a14,#e03e00)",
+        svg: `<svg viewBox="0 0 48 48" aria-hidden="true">
+          <polygon points="21,8 10,30 16.5,30 21,21 25.5,30 32,30" fill="#fff"/>
+          <polygon points="29.5,24 25.5,32 33.5,32 38,24" fill="rgba(255,255,255,0.65)"/>
+          <polygon points="25.5,30 29.5,38 33.5,30" fill="rgba(255,255,255,0.65)"/>
+        </svg>`
+      },
+      {
+        label: "Spotify",
+        color: "#191414",
+        svg: `<svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="19" fill="#1db954"/>
+          <path d="M14.5 19.5c6-1.8 13.5-1.5 19.5 1.6" fill="none" stroke="#191414" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M16 25c4.8-1.4 10.8-1.1 15.6 1.4" fill="none" stroke="#191414" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M17.5 30.2c3.8-1 8.5-.8 12.2 1.1" fill="none" stroke="#191414" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        label: "YouTube Music",
+        color: "#181818",
+        svg: `<svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="19" fill="#ff0000"/>
+          <circle cx="24" cy="24" r="11.5" fill="none" stroke="#fff" stroke-width="2.4"/>
+          <polygon points="21,18.5 30.5,24 21,29.5" fill="#fff"/>
+        </svg>`
+      },
+      {
+        label: "WhatsApp",
+        color: "linear-gradient(145deg,#2ee673,#18b854)",
+        svg: `<svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 9c-8.3 0-15 6.4-15 14.3 0 2.9.9 5.6 2.5 7.9L9.8 39l8.1-2.1c1.9.9 4 1.4 6.1 1.4 8.3 0 15-6.4 15-14.3S32.3 9 24 9z" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M19.2 17.8c-.4-.9-.8-.9-1.2-.9h-1c-.4 0-1 .1-1.5.7-.5.6-1.9 1.9-1.9 4.5s2 5.2 2.2 5.6c.3.4 3.8 6 9.3 8.2 4.6 1.8 5.5 1.4 6.5 1.3 1-.1 3.2-1.3 3.7-2.6.5-1.3.5-2.4.3-2.6-.1-.2-.5-.4-1.1-.7-.6-.3-3.2-1.6-3.7-1.7-.5-.2-.9-.3-1.2.3-.4.6-1.4 1.7-1.7 2.1-.3.4-.6.4-1.2.1-.6-.3-2.4-.9-4.5-2.8-1.7-1.5-2.8-3.3-3.1-3.9-.3-.6 0-.9.3-1.2.3-.3.6-.7.9-1 .3-.4.4-.6.6-1 .2-.4.1-.7 0-1-.2-.3-1.2-2.9-1.6-3.8z" fill="#fff"/>
+        </svg>`
+      },
+      {
+        label: "Instagram",
+        color: "radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)",
+        svg: `<svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="10" y="10" width="28" height="28" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/>
+          <circle cx="24" cy="24" r="6.8" fill="none" stroke="#fff" stroke-width="3.2"/>
+          <circle cx="32.5" cy="15.5" r="2" fill="#fff"/>
+        </svg>`
+      },
+      {
+        label: "Compass",
+        color: "linear-gradient(145deg,#2a303c,#14171d)",
+        svg: `<svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="18" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+          <circle cx="24" cy="24" r="14" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" stroke-dasharray="2 3"/>
+          <polygon points="24,10 28.5,24 24,22 19.5,24" fill="#ff4d2e"/>
+          <polygon points="24,38 28.5,24 24,26 19.5,24" fill="#e2e8f0"/>
+          <circle cx="24" cy="24" r="2.2" fill="#14171d" stroke="#fff" stroke-width="1.2"/>
+        </svg>`
+      }
+    ];
+
+    const handbookItems = [
+      { title: "中暑 / 热射病应急处理", cat: "体能与气候", steps: ["立即停止骑行，转移至阴凉通风处并解开骑行服领口。", "冷水擦拭颈部、腋下降温，补充含电解质饮用水。", "若意识模糊或抽搐，立即拨打急救电话并发送经纬度。"] },
+      { title: "摔车擦伤与外伤止血", cat: "创伤急救", steps: ["先确认交通环境安全，再检查伤员意识与颈椎。", "浅表擦伤用清水或生理盐水冲洗砂石。", "活动性出血用干净纱布持续按压止血 5-10 分钟。"] },
+      { title: "野外爆胎 / 断链应急", cat: "机械故障", steps: ["靠边停放，夜间或弯道立即开启手机双闪提醒。", "撬胎棒拆下外胎，检查内胎扎孔并排查外胎异物。", "断链可用魔术扣接驳；无工具时降档滑行至补给点。"] },
+      { title: "失温与夜间迷路", cat: "户外求生", steps: ["立即停下避风，换上干燥衣物或披上保温毯。", "关闭非必要后台保电，开启驻车/SOS 警示灯。", "查看离线轨迹原路折返，切勿盲目下切山谷。"] }
+    ];
+
+    let apps = [...defaultApps];
+    let rides = [
+      { id: "sample", title: "Morning Warmup Ride", date: "Today 11:25", distKm: 0.19, durSec: 29, avg: 23.6, max: 31.4, ele: 4, cal: 12 }
+    ];
+    let currentTab = 0; // 0 = history, 1 = handbook
+
+    // Live Ride State
+    let rideState = {
+      tracking: false, paused: false, speed: 0, dist: 0, dur: 0,
+      max: 0, ele: 0, cal: 0, flashOn: false, alarmArmed: false,
+      voiceOn: true, pipOn: false, timer: null, flashTimer: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $("toastEl");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    function fmtDur(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    // Clock update
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      $("bigClock").innerHTML = `${hh[0]}<span class="clock-hour-second">${hh[1]}</span><span class="clock-colon">:</span>${mm}`;
+      $("statusTime").textContent = `${hh}:${mm}`;
+      $("bigDate").textContent = now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+
+    // Render App Grid
+    function renderAppGrid() {
+      const grid = $("appGrid");
+      grid.innerHTML = "";
+      apps.forEach((app) => {
+        const div = document.createElement("div");
+        div.className = "app-item";
+        div.innerHTML = `
+          <div class="app-icon" style="background:${app.color}">${app.svg}</div>
+          <span class="app-label">${app.label}</span>
+        `;
+        div.addEventListener("click", () => {
+          if (!rideState.pipOn) {
+            rideState.pipOn = true;
+            $("floatingPip").classList.remove("hidden");
+            $("pipBtn").classList.add("active");
+          }
+          showToast(`已拉起 ${app.label}，并开启骑行悬浮窗`);
+        });
+        grid.appendChild(div);
+      });
+    }
+    renderAppGrid();
+
+    // Desktop Widget Catalog & Long-Press Edit (Remove / Replace)
+    const widgetCatalog = {
+      cycling: { title: "最近骑行 (Cycling)", state: "点击看地图", svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3-4 6-4 9-1s6 2 9-3"/><circle cx="3" cy="17" r="2" fill="currentColor"/><circle cx="21" cy="13" r="2" fill="currentColor"/></svg>`, click: () => openRideMapView(rides[0]) },
+      start: { title: "开始骑行 (Start)", state: "进入码表", svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>`, click: () => openTracker() },
+      weather: { title: "天气预报 (Weather)", state: "Clear 26°", svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/></svg>`, click: () => showToast("当前晴朗 26° · UV Low · 风速 8 km/h") },
+      bell: { title: "数字车铃", state: "点击鸣响", svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`, click: () => $("bellBtn").click() },
+      flash: { title: "双闪提醒", state: "已关闭", svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`, click: () => { $("flashBtn").click(); syncToolWidgets(); } },
+      alarm: { title: "驻车警报", state: "未布防", svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`, click: () => { $("alarmBtn").click(); syncToolWidgets(); } },
+      pip: { title: "悬浮窗", state: "已关闭", svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1" fill="currentColor"/></svg>`, click: () => { $("pipBtn").click(); syncToolWidgets(); } },
+      voice: { title: "语音播报", state: "已开启", svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`, click: () => { $("voiceBtn").click(); syncToolWidgets(); } },
+      lock: { title: "防误触雨盾模式", state: "未锁定", svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`, click: () => { $("lockBtn").click(); syncToolWidgets(); } }
+    };
+
+    const defaultBentoSlots = ["cycling", "start", "weather"];
+    const defaultPage2Slots = ["bell", "flash", "alarm", "pip", "voice", "lock"];
+    let bentoSlots = [...defaultBentoSlots];
+    let page2Slots = [...defaultPage2Slots];
+    let editingTarget = null; // { area: "bento" | "page2", index: number }
+
+    // Keep references to original Bento DOM nodes so restoring defaults is 1:1
+    const origBentoNodes = {
+      cycling: $("recentRideCard"),
+      start: $("startCyclingCard"),
+      weather: $("weatherCard")
+    };
+    const bentoGridEl = document.querySelector(".bento-grid");
+    const bentoRightCol = bentoGridEl.querySelector(".right-col");
+
+    function attachLongPress(el, onLongPress) {
+      if (el._lpBound) return;
+      el._lpBound = true;
+      let timer = null, sx = 0, sy = 0;
+      el.addEventListener("pointerdown", (e) => {
+        sx = e.clientX; sy = e.clientY;
+        el.classList.add("widget-pressing");
+        timer = setTimeout(() => {
+          timer = null;
+          el.classList.remove("widget-pressing");
+          el.dataset.lpSuppress = "1";
+          onLongPress();
+        }, 550);
+      });
+      el.addEventListener("pointermove", (e) => {
+        if (!timer) return;
+        if (Math.hypot(e.clientX - sx, e.clientY - sy) > 8) {
+          clearTimeout(timer); timer = null;
+          el.classList.remove("widget-pressing");
+        }
+      });
+      const clear = () => {
+        if (timer) { clearTimeout(timer); timer = null; }
+        el.classList.remove("widget-pressing");
+      };
+      el.addEventListener("pointerup", clear);
+      el.addEventListener("pointercancel", clear);
+      el.addEventListener("pointerleave", clear);
+      el.addEventListener("click", (e) => {
+        if (el.dataset.lpSuppress === "1") {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          delete el.dataset.lpSuppress;
+        }
+      }, true);
+    }
+
+    function createTileNode(key, area, index, extraStyle = "") {
+      if (!key) {
+        const empty = document.createElement("button");
+        empty.className = "widget-empty-slot";
+        if (extraStyle) empty.style.cssText = extraStyle;
+        empty.textContent = "+ 添加小部件";
+        empty.onclick = () => openWidgetEditor(area, index);
+        return empty;
+      }
+      const meta = widgetCatalog[key];
+      const btn = document.createElement("button");
+      btn.className = "widget-tile";
+      if (extraStyle) btn.style.cssText = extraStyle;
+      btn.dataset.toolWidget = key;
+      const idMap = { bell: "wBellBtn", flash: "wFlashBtn", alarm: "wAlarmBtn", pip: "wPipBtn", voice: "wVoiceBtn", lock: "wLockBtn" };
+      if (area === "page2" && idMap[key]) btn.id = idMap[key];
+      btn.innerHTML = `
+        <div class="widget-tile-top">
+          <span class="widget-tile-icon">${meta.svg}</span>
+          <span class="widget-tile-state" data-wstate="${key}">${meta.state}</span>
+        </div>
+        <div class="widget-tile-title">${meta.title}</div>
+      `;
+      btn.onclick = meta.click;
+      attachLongPress(btn, () => openWidgetEditor(area, index));
+      return btn;
+    }
+
+    function renderBentoSlots() {
+      // Slot 0: left column of bento-grid
+      const oldLeft = bentoGridEl.firstElementChild;
+      let newLeft;
+      if (bentoSlots[0] === "cycling") {
+        newLeft = origBentoNodes.cycling;
+      } else {
+        newLeft = createTileNode(bentoSlots[0], "bento", 0, "height:100%;");
+      }
+      if (oldLeft !== newLeft) bentoGridEl.replaceChild(newLeft, oldLeft);
+
+      // Slots 1 & 2: right-col top & bottom
+      [1, 2].forEach((idx) => {
+        const key = bentoSlots[idx];
+        const pos = idx - 1;
+        const oldNode = bentoRightCol.children[pos];
+        let newNode;
+        if (idx === 1 && key === "start") newNode = origBentoNodes.start;
+        else if (idx === 2 && key === "weather") newNode = origBentoNodes.weather;
+        else newNode = createTileNode(key, "bento", idx, idx === 1 ? "flex:0.46;min-height:0;padding:10px 13px;" : "flex:0.54;min-height:0;padding:10px 13px;");
+        if (oldNode !== newNode) bentoRightCol.replaceChild(newNode, oldNode);
+      });
+      syncToolWidgets();
+    }
+
+    function renderPage2Widgets() {
+      const box = $("page2Widgets");
+      box.innerHTML = "";
+      page2Slots.forEach((key, idx) => {
+        box.appendChild(createTileNode(key, "page2", idx));
+      });
+      syncToolWidgets();
+    }
+
+    let widgetDialogOpenedAt = 0;
+    $("widgetEditDialog").addEventListener("click", (e) => {
+      if (e.target === $("widgetEditDialog") && Date.now() - widgetDialogOpenedAt > 400) {
+        $("widgetEditDialog").close();
+      }
+    });
+
+    function openWidgetEditor(area, index) {
+      widgetDialogOpenedAt = Date.now();
+      editingTarget = { area, index };
+      const curKey = area === "bento" ? bentoSlots[index] : page2Slots[index];
+      $("widgetEditTitle").textContent = curKey ? `管理小部件：${widgetCatalog[curKey].title}` : "添加桌面小部件";
+      $("removeWidgetBtn").style.display = curKey ? "inline-block" : "none";
+
+      const grid = $("widgetReplaceGrid");
+      grid.innerHTML = "";
+      Object.entries(widgetCatalog).forEach(([key, meta]) => {
+        const opt = document.createElement("button");
+        opt.className = "mini-btn";
+        opt.style.cssText = `display:flex;align-items:center;gap:6px;padding:9px 10px;text-align:left;background:${key === curKey ? "var(--accent)" : "#f1f5f9"};color:${key === curKey ? "#ffffff" : "#0f172a"};`;
+        opt.innerHTML = `<span style="display:grid;place-items:center;">${meta.svg}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${meta.title}</span>`;
+        opt.onclick = () => {
+          if (area === "bento") { bentoSlots[index] = key; renderBentoSlots(); }
+          else { page2Slots[index] = key; renderPage2Widgets(); }
+          $("widgetEditDialog").close();
+          showToast(`已更换小部件为：${meta.title}`);
+        };
+        grid.appendChild(opt);
+      });
+      $("widgetEditDialog").showModal();
+    }
+
+    $("removeWidgetBtn").onclick = () => {
+      if (!editingTarget) return;
+      const { area, index } = editingTarget;
+      if (area === "bento") { bentoSlots[index] = null; renderBentoSlots(); }
+      else { page2Slots[index] = null; renderPage2Widgets(); }
+      $("widgetEditDialog").close();
+      showToast("已移除该小部件，点击虚线框可重新添加");
+    };
+
+    $("resetWidgetsBtn").onclick = () => {
+      bentoSlots = [...defaultBentoSlots];
+      page2Slots = [...defaultPage2Slots];
+      renderBentoSlots();
+      renderPage2Widgets();
+      $("widgetEditDialog").close();
+      showToast("已恢复默认桌面小部件布局");
+    };
+
+    // Bind long-press to initial Page 1 Bento widgets
+    attachLongPress(origBentoNodes.cycling, () => openWidgetEditor("bento", 0));
+    attachLongPress(origBentoNodes.start, () => openWidgetEditor("bento", 1));
+    attachLongPress(origBentoNodes.weather, () => openWidgetEditor("bento", 2));
+
+    // Sync Tool Widgets across Page 1 & Page 2 with Tracker View Tools
+    function syncToolWidgets() {
+      const states = {
+        flash: [rideState.flashOn, rideState.flashOn ? "双闪中" : "已关闭"],
+        alarm: [rideState.alarmArmed, rideState.alarmArmed ? $("alarmLbl").textContent : "未布防"],
+        pip: [rideState.pipOn, rideState.pipOn ? "已开启" : "已关闭"],
+        voice: [rideState.voiceOn, rideState.voiceOn ? "已开启" : "已关闭"],
+        lock: [Boolean(rideState.touchLocked), rideState.touchLocked ? "已锁定" : "未锁定"]
+      };
+      Object.entries(states).forEach(([key, [active, label]]) => {
+        document.querySelectorAll(`[data-tool-widget="${key}"]`).forEach((el) => {
+          el.classList.toggle("active", active);
+          const st = el.querySelector(`[data-wstate="${key}"]`);
+          if (st) st.textContent = label;
+        });
+      });
+    }
+    renderPage2Widgets();
+
+    // Page Switching
+    function switchPage(idx) {
+      $("pageHome").classList.toggle("hidden", idx !== 0);
+      $("pageTools").classList.toggle("hidden", idx !== 1);
+      $("dot0").classList.toggle("active", idx === 0);
+      $("dot1").classList.toggle("active", idx === 1);
+      if (idx === 1) {
+        syncToolWidgets();
+        renderToolsList();
+      }
+    }
+    $("dot0").onclick = () => switchPage(0);
+    $("dot1").onclick = () => switchPage(1);
+
+    function syncStatusBar() {
+      const subOpen = !$("trackerView").classList.contains("hidden") || !$("rideMapView").classList.contains("hidden");
+      document.querySelector(".status-bar").classList.toggle("light-surface", subOpen);
+    }
+
+    // Open Ride Map Detail View from Cycling Widget
+    let activeMapRide = rides[0];
+    function openRideMapView(ride = rides[0]) {
+      activeMapRide = ride;
+      $("mapDistVal").textContent = ride.distKm.toFixed(2);
+      $("mapDurVal").textContent = fmtDur(ride.durSec);
+      $("mapMaxVal").textContent = `${ride.max.toFixed(1)} km/h`;
+      $("mapAvgVal").textContent = `${ride.avg.toFixed(1)} km/h`;
+      $("mapDateVal").textContent = `2026年11月28日 ${ride.date.replace("Today ", "")}`;
+      $("mapTabTrackBtn").click();
+      $("rideMapView").classList.remove("hidden");
+      syncStatusBar();
+    }
+    $("recentRideCard").onclick = () => openRideMapView(rides[0]);
+    $("rideMapBackBtn").onclick = () => { $("rideMapView").classList.add("hidden"); syncStatusBar(); };
+    $("mapShareBtn").onclick = () => openPoster(activeMapRide);
+    $("mapTabTrackBtn").onclick = () => {
+      $("mapTabTrackBtn").classList.add("active");
+      $("mapTabWatermarkBtn").classList.remove("active");
+      $("mapTrackStage").classList.remove("hidden");
+      $("mapWatermarkStage").classList.add("hidden");
+    };
+    $("mapTabWatermarkBtn").onclick = () => {
+      $("mapTabWatermarkBtn").classList.add("active");
+      $("mapTabTrackBtn").classList.remove("active");
+      $("mapTrackStage").classList.add("hidden");
+      const box = $("mapWatermarkStage");
+      box.classList.remove("hidden");
+      box.innerHTML = "";
+      rides.forEach((r) => {
+        const item = document.createElement("div");
+        item.className = "watermark-item";
+        item.innerHTML = `
+          <div style="display:flex;justify-content:space-between;font-weight:700;font-size:14px;">
+            <span>${r.title}</span><span style="color:#6b7280;font-size:11.5px;">${r.date}</span>
+          </div>
+          <div style="color:#ff4d2e;font-weight:800;font-size:13.5px;margin-top:6px;">
+            ${r.distKm.toFixed(2)} km · ${fmtDur(r.durSec)} · 最高 ${r.max.toFixed(1)} km/h
+          </div>
+          <div class="mini-actions">
+            <button class="mini-btn" style="background:#fde047;color:#111827;font-weight:700;" data-wm-poster>🖼 生成水印海报</button>
+            <button class="mini-btn" style="background:#e5e7eb;color:#111827;" data-wm-gpx>⬇ 导出 GPX</button>
+          </div>
+        `;
+        item.querySelector("[data-wm-poster]").onclick = () => openPoster(r);
+        item.querySelector("[data-wm-gpx]").onclick = () => exportGpx(r);
+        box.appendChild(item);
+      });
+    };
+
+    // Page 2 Rendering
+    function renderToolsList() {
+      const list = $("toolsList");
+      list.innerHTML = "";
+      if (currentTab === 0) {
+        rides.forEach((r) => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <div style="display:flex;justify-content:space-between;font-weight:700;font-size:14px;">
+              <span>${r.title}</span><span style="color:var(--text-secondary);font-size:11px;">${r.date}</span>
+            </div>
+            <div style="color:var(--accent);font-weight:700;font-size:13px;margin-top:6px;">
+              ${r.distKm.toFixed(2)} km · ${fmtDur(r.durSec)} · 均速 ${r.avg.toFixed(1)} km/h
+            </div>
+            <div class="mini-actions">
+              <button class="mini-btn" data-poster="${r.id}">🖼 生成海报</button>
+              <button class="mini-btn" data-gpx="${r.id}">⬇ 导出 GPX</button>
+            </div>
+          `;
+          card.querySelector("[data-poster]").onclick = () => openPoster(r);
+          card.querySelector("[data-gpx]").onclick = () => exportGpx(r);
+          list.appendChild(card);
+        });
+      } else {
+        handbookItems.forEach((h) => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <div style="font-weight:700;font-size:14px;color:var(--accent);">🩺 ${h.title}</div>
+            <div style="font-size:11px;color:var(--text-secondary);margin:2px 0 6px;">${h.cat}</div>
+            ${h.steps.map((s, i) => `<div style="font-size:12px;line-height:1.5;color:#e4e8f0;">${i + 1}. ${s}</div>`).join("")}
+          `;
+          list.appendChild(card);
+        });
+      }
+    }
+    $("tabHistoryBtn").onclick = () => {
+      currentTab = 0;
+      $("tabHistoryBtn").classList.add("active");
+      $("tabHandbookBtn").classList.remove("active");
+      renderToolsList();
+    };
+    $("tabHandbookBtn").onclick = () => {
+      currentTab = 1;
+      $("tabHandbookBtn").classList.add("active");
+      $("tabHistoryBtn").classList.remove("active");
+      renderToolsList();
+    };
+
+    // Customize Dialog
+    $("customizeBtn").onclick = () => {
+      const box = $("customizeList");
+      box.innerHTML = "";
+      apps.forEach((a, i) => {
+        const row = document.createElement("div");
+        row.style.cssText = "display:flex;justify-content:space-between;align-items:center;background:#f1f5f9;color:#0f172a;padding:8px 12px;border-radius:10px;font-size:13px;";
+        row.innerHTML = `<span style="display:flex;align-items:center;gap:8px;"><span>${i + 1}.</span><span style="width:22px;height:22px;border-radius:6px;background:${a.color};display:inline-grid;place-items:center;overflow:hidden;flex-shrink:0;">${a.svg.replace('<svg ', '<svg style="width:16px;height:16px;" ')}</span><span>${a.label}</span></span><button class="mini-btn">切换</button>`;
+        row.querySelector("button").onclick = () => {
+          apps[i] = {
+            label: "高德地图",
+            color: "#ffffff",
+            svg: `<svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="6" y="6" width="36" height="36" rx="10" fill="#eef6ff"/>
+              <path d="M24 10L12 36l12-6 12 6z" fill="#1e90ff"/>
+              <path d="M24 10v20l12 6z" fill="#0066cc"/>
+            </svg>`
+          };
+          renderAppGrid();
+          $("customizeBtn").click();
+        };
+        box.appendChild(row);
+      });
+      $("customizeDialog").showModal();
+    };
+    $("resetAppsBtn").onclick = () => {
+      apps = [...defaultApps];
+      renderAppGrid();
+      $("customizeDialog").close();
+      showToast("已恢复默认 8 个骑行应用");
+    };
+
+    $("exitModeBtn").onclick = () => $("exitDialog").showModal();
+    $("confirmExitBtn").onclick = () => {
+      $("exitDialog").close();
+      showToast("真机上将返回系统主桌面");
+    };
+
+    document.querySelectorAll("[data-dock]").forEach((btn) => {
+      btn.onclick = () => showToast(`打开系统功能：${btn.dataset.dock}`);
+    });
+
+    // Built-in Cycling Tracker Logic
+    function openTracker() { $("trackerView").classList.remove("hidden"); syncStatusBar(); }
+    $("startCyclingCard").onclick = openTracker;
+    $("trackerBackBtn").onclick = () => { $("trackerView").classList.add("hidden"); syncStatusBar(); };
+
+    function updateTrackerUI() {
+      $("liveSpeedVal").textContent = rideState.speed.toFixed(1);
+      $("liveDistVal").innerHTML = `${rideState.dist.toFixed(2)}<span class="unit">km</span>`;
+      $("liveDurVal").textContent = fmtDur(rideState.dur);
+      const avg = rideState.dur > 0 ? rideState.dist / (rideState.dur / 3600) : 0;
+      $("liveAvgVal").innerHTML = `${avg.toFixed(1)}<span class="unit">km/h</span>`;
+      $("liveMaxVal").innerHTML = `${rideState.max.toFixed(1)}<span class="unit">km/h</span>`;
+      $("liveEleVal").innerHTML = `${Math.round(rideState.ele)}<span class="unit">m</span>`;
+      $("liveCalVal").innerHTML = `${rideState.cal}<span class="unit">kcal</span>`;
+      $("pipSpeed").textContent = `${rideState.speed.toFixed(1)} km/h`;
+      $("pipDist").textContent = `${rideState.dist.toFixed(2)} km · 悬浮窗`;
+    }
+
+    function renderRideButtons() {
+      const box = $("trackerControls");
+      if (!rideState.tracking) {
+        box.innerHTML = `<button class="primary-btn" id="startRideBtn">▶ 开始模拟骑行</button>`;
+        $("startRideBtn").onclick = startRide;
+      } else {
+        box.innerHTML = `
+          <button class="secondary-btn" id="pauseRideBtn">${rideState.paused ? "▶ 继续" : "⏸ 暂停"}</button>
+          <button class="primary-btn" id="stopRideBtn">⏹ 结束并保存</button>
+        `;
+        $("pauseRideBtn").onclick = () => {
+          rideState.paused = !rideState.paused;
+          $("rideStatusText").textContent = rideState.paused ? "已暂停" : "实时速度";
+          $("rideStatusText").classList.toggle("paused", rideState.paused);
+          renderRideButtons();
+        };
+        $("stopRideBtn").onclick = stopAndSaveRide;
+      }
+    }
+
+    function startRide() {
+      rideState.tracking = true;
+      rideState.paused = false;
+      rideState.speed = 22.4;
+      rideState.dist = 0;
+      rideState.dur = 0;
+      rideState.max = 22.4;
+      rideState.ele = 0;
+      rideState.cal = 0;
+      $("rideStatusText").textContent = "实时速度（模拟 GPS 记录中）";
+      $("rideStatusText").classList.remove("paused");
+      renderRideButtons();
+
+      clearInterval(rideState.timer);
+      rideState.timer = setInterval(() => {
+        if (!rideState.tracking || rideState.paused) return;
+        rideState.dur += 1;
+        rideState.speed = Math.max(16, Math.min(34, rideState.speed + (Math.random() - 0.48) * 2.4));
+        rideState.dist += rideState.speed / 3600;
+        rideState.max = Math.max(rideState.max, rideState.speed);
+        if (Math.random() > 0.65) rideState.ele += 0.6;
+        rideState.cal = Math.round(rideState.dur * 0.16 + rideState.ele * 0.8);
+        updateTrackerUI();
+
+        if (rideState.voiceOn && rideState.dur % 20 === 0) {
+          speak(`已骑行 ${rideState.dist.toFixed(2)} 公里，当前速度 ${rideState.speed.toFixed(1)} 公里每小时`);
+        }
+      }, 1000);
+    }
+
+    function stopAndSaveRide() {
+      clearInterval(rideState.timer);
+      const avg = rideState.dur > 0 ? rideState.dist / (rideState.dur / 3600) : 0;
+      const newRide = {
+        id: String(Date.now()),
+        title: `Cycling ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`,
+        date: "刚刚",
+        distKm: Math.max(0.01, rideState.dist),
+        durSec: Math.max(1, rideState.dur),
+        avg, max: rideState.max, ele: rideState.ele, cal: rideState.cal
+      };
+      rides.unshift(newRide);
+      $("recentDistVal").textContent = newRide.distKm.toFixed(2);
+      $("recentDurVal").textContent = fmtDur(newRide.durSec);
+      rideState.tracking = false;
+      rideState.speed = 0;
+      $("rideStatusText").textContent = "准备就绪（已保存至历史记录）";
+      updateTrackerUI();
+      renderRideButtons();
+      showToast("骑行记录已保存，可在首页卡片或第 2 页生成海报");
+    }
+
+    // Web Audio API Synthesized Digital Bike Bell
+    function playBell() {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const now = ctx.currentTime;
+      [2450, 3680].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(idx === 0 ? 0.35 : 0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.56);
+      });
+    }
+    $("bellBtn").onclick = () => { playBell(); showToast("🔔 叮铃铃！"); };
+
+    // Dual-Flash Warning (Rear Camping Light / Dual LED Flashlight Double-Strobe)
+    (() => {
+      let stepTimers = [];
+      const clearFlash = () => {
+        clearInterval(rideState.flashTimer);
+        stepTimers.forEach(clearTimeout);
+        stepTimers = [];
+        $("rearFlashAura").classList.remove("lit");
+      };
+      const triggerDoubleFlash = () => {
+        const aura = $("rearFlashAura");
+        aura.classList.add("lit");
+        stepTimers.push(setTimeout(() => aura.classList.remove("lit"), 110));
+        stepTimers.push(setTimeout(() => aura.classList.add("lit"), 200));
+        stepTimers.push(setTimeout(() => aura.classList.remove("lit"), 310));
+      };
+      $("flashBtn").onclick = () => {
+        rideState.flashOn = !rideState.flashOn;
+        $("flashBtn").classList.toggle("active", rideState.flashOn);
+        $("rearFlashBadge").classList.toggle("hidden", !rideState.flashOn);
+        clearFlash();
+        if (rideState.flashOn) {
+          triggerDoubleFlash();
+          rideState.flashTimer = setInterval(triggerDoubleFlash, 850);
+          showToast("💡 已开启后置露营灯 / 闪光灯双闪提醒");
+        } else {
+          showToast("已关闭后置双闪提醒");
+        }
+      };
+    })();
+
+    // Parking Motion Alarm
+    $("alarmBtn").onclick = () => {
+      rideState.alarmArmed = !rideState.alarmArmed;
+      $("alarmBtn").classList.toggle("active", rideState.alarmArmed);
+      if (rideState.alarmArmed) {
+        $("alarmLbl").textContent = "布防中";
+        showToast("🛡 驻车警报已布防（2.5秒后模拟触发异动）");
+        setTimeout(() => {
+          if (!rideState.alarmArmed) return;
+          $("trackerView").classList.add("alarm-active");
+          $("alarmLbl").textContent = "警报触发!";
+          syncToolWidgets();
+          playBell();
+        }, 2500);
+      } else {
+        $("alarmLbl").textContent = "驻车警报";
+        $("trackerView").classList.remove("alarm-active");
+      }
+    };
+
+    // Voice Broadcast
+    function speak(text) {
+      if ("speechSynthesis" in window) {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "zh-CN";
+        window.speechSynthesis.speak(u);
+      }
+    }
+    $("voiceBtn").onclick = () => {
+      rideState.voiceOn = !rideState.voiceOn;
+      $("voiceBtn").classList.toggle("active", rideState.voiceOn);
+      showToast(rideState.voiceOn ? "🔊 定时语音播报已开启" : "🔇 语音播报已关闭");
+    };
+
+    // Floating PiP Toggle + Drag
+    $("pipBtn").onclick = () => {
+      rideState.pipOn = !rideState.pipOn;
+      $("pipBtn").classList.toggle("active", rideState.pipOn);
+      $("floatingPip").classList.toggle("hidden", !rideState.pipOn);
+    };
+    (() => {
+      const pip = $("floatingPip");
+      let ox = 0, oy = 0, sx = 0, sy = 0, dragging = false;
+      pip.addEventListener("pointerdown", (e) => {
+        dragging = true; sx = e.clientX; sy = e.clientY;
+        ox = pip.offsetLeft; oy = pip.offsetTop;
+        pip.setPointerCapture(e.pointerId);
+      });
+      pip.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        pip.style.left = `${ox + e.clientX - sx}px`;
+        pip.style.top = `${oy + e.clientY - sy}px`;
+      });
+      pip.addEventListener("pointerup", () => { dragging = false; });
+    })();
+
+    // Anti-Mistouch Touch-Blocking Shield (Long Press Physical Side Key 1s to unlock)
+    (() => {
+      const sideKey = $("physicalShortcutBtn");
+      const overlay = $("lockOverlay");
+      const lockBtn = $("lockBtn");
+      const bannerText = $("lockBannerText");
+      const defaultBanner = "防误触雨盾模式 · 长按右侧实体键 1 秒解锁 →";
+      let holdTimer = null;
+      let justUnlocked = false;
+
+      lockBtn.onclick = () => {
+        rideState.touchLocked = true;
+        lockBtn.classList.add("active");
+        bannerText.textContent = defaultBanner;
+        overlay.classList.remove("hidden");
+        showToast("🛡 已开启防误触雨盾模式（长按右侧实体键解锁）");
+      };
+
+      overlay.addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+        sideKey.classList.add("holding");
+        setTimeout(() => sideKey.classList.remove("holding"), 280);
+        showToast("🛡 防误触雨盾模式中，请长按右侧实体键 1 秒解锁");
+      });
+
+      sideKey.addEventListener("pointerdown", () => {
+        if (!rideState.touchLocked) return;
+        justUnlocked = false;
+        sideKey.classList.add("holding");
+        bannerText.textContent = "⏳ 正在长按右侧实体键解锁...";
+        holdTimer = setTimeout(() => {
+          rideState.touchLocked = false;
+          justUnlocked = true;
+          overlay.classList.add("hidden");
+          lockBtn.classList.remove("active");
+          sideKey.classList.remove("holding");
+          bannerText.textContent = defaultBanner;
+          syncToolWidgets();
+          showToast("🔓 已解除屏幕触控屏蔽");
+        }, 900);
+      });
+
+      const cancelHold = () => {
+        if (holdTimer) {
+          clearTimeout(holdTimer);
+          holdTimer = null;
+        }
+        sideKey.classList.remove("holding");
+        if (rideState.touchLocked) {
+          bannerText.textContent = defaultBanner;
+        }
+      };
+
+      sideKey.addEventListener("pointerup", () => {
+        const wasLocked = rideState.touchLocked;
+        cancelHold();
+        if (justUnlocked) {
+          justUnlocked = false;
+          return;
+        }
+        if (wasLocked) {
+          showToast("请长按右侧实体键 1 秒以解除触控屏蔽");
+          return;
+        }
+        if ($("trackerView").classList.contains("hidden")) openTracker();
+        else { $("trackerView").classList.add("hidden"); syncStatusBar(); }
+      });
+      sideKey.addEventListener("pointercancel", cancelHold);
+      sideKey.addEventListener("pointerleave", cancelHold);
+    })();
+
+    // Poster Generator (4 iGPSPORT-inspired Photo Watermark Styles) & GPX Export
+    let posterStyle = 0;
+    let posterRide = rides[0];
+    let customPosterImg = null;
+
+    function fmtDurFull(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function drawPosterBackdrop(ctx, style) {
+      if (customPosterImg) {
+        const iw = customPosterImg.width;
+        const ih = customPosterImg.height;
+        const scale = Math.max(720 / iw, 960 / ih);
+        const dw = iw * scale;
+        const dh = ih * scale;
+        ctx.drawImage(customPosterImg, (720 - dw) / 2, (960 - dh) / 2, dw, dh);
+        ctx.fillStyle = "rgba(0,0,0,0.18)";
+        ctx.fillRect(0, 0, 720, 960);
+        return;
+      }
+
+      if (style === 0) {
+        // Sunset Ocean Horizon
+        const g = ctx.createLinearGradient(0, 0, 0, 960);
+        g.addColorStop(0, "#4c6d8a");
+        g.addColorStop(0.38, "#a69788");
+        g.addColorStop(0.56, "#f59e0b");
+        g.addColorStop(0.62, "#fde047");
+        g.addColorStop(0.64, "#5d4e46");
+        g.addColorStop(1, "#1e1a18");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 720, 960);
+        // Sun glow
+        const sun = ctx.createRadialGradient(475, 560, 10, 475, 560, 220);
+        sun.addColorStop(0, "rgba(255,245,180,0.95)");
+        sun.addColorStop(0.35, "rgba(251,146,60,0.55)");
+        sun.addColorStop(1, "rgba(251,146,60,0)");
+        ctx.fillStyle = sun;
+        ctx.fillRect(0, 340, 720, 440);
+        // Sea reflection
+        ctx.fillStyle = "rgba(30, 32, 38, 0.35)";
+        ctx.fillRect(0, 580, 720, 210);
+        ctx.fillStyle = "rgba(253, 224, 71, 0.32)";
+        ctx.fillRect(420, 582, 110, 180);
+        // Beach foreground
+        ctx.fillStyle = "#26201c";
+        ctx.fillRect(0, 790, 720, 170);
+      } else if (style === 1) {
+        // Night Street Ride
+        const g = ctx.createLinearGradient(0, 0, 0, 960);
+        g.addColorStop(0, "#0b0e14");
+        g.addColorStop(0.45, "#19202b");
+        g.addColorStop(1, "#2a2e35");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 720, 960);
+        // Warm street bokeh
+        [[180, 210, 80, "rgba(255,180,70,0.16)"], [310, 320, 60, "rgba(255,120,60,0.12)"], [90, 390, 90, "rgba(100,200,255,0.08)"]].forEach(([x, y, r, c]) => {
+          const b = ctx.createRadialGradient(x, y, 2, x, y, r);
+          b.addColorStop(0, c);
+          b.addColorStop(1, "transparent");
+          ctx.fillStyle = b;
+          ctx.fillRect(x - r, y - r, r * 2, r * 2);
+        });
+        // Asphalt road slant
+        ctx.fillStyle = "#20242c";
+        ctx.beginPath();
+        ctx.moveTo(0, 960);
+        ctx.lineTo(720, 460);
+        ctx.lineTo(720, 960);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.45)";
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(210, 960);
+        ctx.lineTo(720, 540);
+        ctx.stroke();
+      } else if (style === 2) {
+        // Golden Coastal Dusk
+        const g = ctx.createLinearGradient(0, 0, 0, 960);
+        g.addColorStop(0, "#4f657d");
+        g.addColorStop(0.4, "#c29a70");
+        g.addColorStop(0.55, "#e6a756");
+        g.addColorStop(0.6, "#3a3532");
+        g.addColorStop(1, "#141210");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 720, 960);
+        const sun = ctx.createRadialGradient(340, 445, 8, 340, 445, 190);
+        sun.addColorStop(0, "rgba(255,250,210,0.95)");
+        sun.addColorStop(0.3, "rgba(245,158,11,0.45)");
+        sun.addColorStop(1, "transparent");
+        ctx.fillStyle = sun;
+        ctx.fillRect(0, 240, 720, 400);
+        // Bike silhouette hint at bottom
+        ctx.strokeStyle = "#0b0b0c";
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.arc(245, 765, 82, 0, Math.PI * 2);
+        ctx.moveTo(595, 785);
+        ctx.arc(513, 785, 82, 0, Math.PI * 2);
+        ctx.stroke();
+      } else {
+        // Golden Field & Blue Sky
+        const g = ctx.createLinearGradient(0, 0, 0, 960);
+        g.addColorStop(0, "#8faec7");
+        g.addColorStop(0.48, "#c7d3dc");
+        g.addColorStop(0.58, "#4c6334");
+        g.addColorStop(0.62, "#b59d28");
+        g.addColorStop(1, "#6f5f16");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 720, 960);
+        // Distant mountain ridge
+        ctx.fillStyle = "#5d7463";
+        ctx.beginPath();
+        ctx.moveTo(0, 535);
+        ctx.lineTo(140, 470);
+        ctx.lineTo(310, 510);
+        ctx.lineTo(500, 455);
+        ctx.lineTo(720, 505);
+        ctx.lineTo(720, 575);
+        ctx.lineTo(0, 575);
+        ctx.closePath();
+        ctx.fill();
+        // Golden rice field texture
+        ctx.fillStyle = "#c9ab2c";
+        ctx.fillRect(0, 575, 720, 385);
+      }
+    }
+
+    function drawPosterRoute(ctx, x, y, w, h) {
+      ctx.save();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 8.5;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.shadowColor = "rgba(0,0,0,0.45)";
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.moveTo(x + w * 0.48, y);
+      ctx.bezierCurveTo(x + w * 0.25, y + h * 0.28, x + w * 0.12, y + h * 0.56, x + w * 0.35, y + h * 0.78);
+      ctx.bezierCurveTo(x + w * 0.52, y + h * 0.94, x + w * 0.75, y + h * 1.0, x + w * 0.88, y + h * 0.92);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawPosterStat(ctx, label, val, unit, x, y, align = "left") {
+      ctx.save();
+      ctx.textAlign = align;
+      ctx.shadowColor = "rgba(0,0,0,0.52)";
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 3;
+
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.font = "600 24px -apple-system, 'PingFang SC', sans-serif";
+      ctx.fillText(label, x, y);
+
+      const valText = val;
+      const unitText = unit ? ` ${unit}` : "";
+      ctx.fillStyle = "#ffffff";
+      if (align === "right") {
+        ctx.font = "italic 900 28px -apple-system, 'SF Pro Display', sans-serif";
+        const uW = ctx.measureText(unitText).width;
+        ctx.fillText(unitText, x, y + 60);
+        ctx.font = "italic 900 54px -apple-system, 'SF Pro Display', sans-serif";
+        ctx.fillText(valText, x - uW, y + 60);
+      } else if (align === "center") {
+        ctx.font = "italic 900 54px -apple-system, 'SF Pro Display', sans-serif";
+        const vW = ctx.measureText(valText).width;
+        ctx.font = "italic 900 28px -apple-system, 'SF Pro Display', sans-serif";
+        const uW = ctx.measureText(unitText).width;
+        const startX = x - (vW + uW) / 2;
+        ctx.textAlign = "left";
+        ctx.font = "italic 900 54px -apple-system, 'SF Pro Display', sans-serif";
+        ctx.fillText(valText, startX, y + 60);
+        ctx.font = "italic 900 28px -apple-system, 'SF Pro Display', sans-serif";
+        ctx.fillText(unitText, startX + vW, y + 60);
+      } else {
+        ctx.font = "italic 900 54px -apple-system, 'SF Pro Display', sans-serif";
+        const vW = ctx.measureText(valText).width;
+        ctx.fillText(valText, x, y + 60);
+        ctx.font = "italic 900 28px -apple-system, 'SF Pro Display', sans-serif";
+        ctx.fillText(unitText, x + vW, y + 60);
+      }
+      ctx.restore();
+    }
+
+    function drawPosterBrand(ctx, x, y, align = "center") {
+      ctx.save();
+      ctx.textAlign = align;
+      ctx.fillStyle = "#ffffff";
+      ctx.shadowColor = "rgba(0,0,0,0.5)";
+      ctx.shadowBlur = 10;
+      ctx.font = "italic 900 32px -apple-system, 'SF Pro Display', sans-serif";
+      ctx.fillText("CYCLING MODE", x, y);
+      ctx.restore();
+    }
+
+    function renderPosterCanvas() {
+      const ride = posterRide;
+      const canvas = $("posterCanvas");
+      const ctx = canvas.getContext("2d");
+      drawPosterBackdrop(ctx, posterStyle);
+
+      const distStr = ride.distKm.toFixed(2);
+      const durStr = fmtDurFull(ride.durSec);
+      const avgStr = ride.avg.toFixed(1);
+      const calStr = String(ride.cal);
+
+      if (posterStyle === 0) {
+        drawPosterStat(ctx, "距离", distStr, "Km", 360, 92, "center");
+        drawPosterStat(ctx, "时间", durStr, "", 360, 232, "center");
+        drawPosterStat(ctx, "卡路里", calStr, "Kcal", 360, 372, "center");
+        drawPosterRoute(ctx, 326, 480, 68, 250);
+        drawPosterBrand(ctx, 360, 888, "center");
+      } else if (posterStyle === 1) {
+        drawPosterStat(ctx, "距离", distStr, "Km", 658, 74, "right");
+        drawPosterStat(ctx, "时间", durStr, "", 658, 214, "right");
+        drawPosterStat(ctx, "平均速度", avgStr, "Km/h", 658, 354, "right");
+        drawPosterRoute(ctx, 515, 445, 72, 225);
+        drawPosterBrand(ctx, 540, 886, "center");
+      } else if (posterStyle === 2) {
+        drawPosterStat(ctx, "距离", distStr, "Km", 64, 86, "left");
+        drawPosterStat(ctx, "时间", durStr, "", 64, 240, "left");
+        drawPosterStat(ctx, "平均速度", avgStr, "Km/h", 64, 396, "left");
+        drawPosterRoute(ctx, 495, 84, 72, 230);
+        drawPosterBrand(ctx, 360, 886, "center");
+      } else {
+        drawPosterBrand(ctx, 64, 96, "left");
+        drawPosterStat(ctx, "距离", distStr, "Km", 64, 516, "left");
+        drawPosterStat(ctx, "时间", durStr, "", 64, 672, "left");
+        drawPosterStat(ctx, "平均速度", avgStr, "Km/h", 64, 828, "left");
+      }
+    }
+
+    document.querySelectorAll("[data-pstyle]").forEach((btn) => {
+      btn.onclick = () => {
+        posterStyle = Number(btn.dataset.pstyle);
+        document.querySelectorAll("[data-pstyle]").forEach((b) => {
+          b.style.background = b === btn ? "var(--accent)" : "#e2e8f0";
+          b.style.color = b === btn ? "#ffffff" : "#0f172a";
+          b.style.fontWeight = b === btn ? "700" : "600";
+        });
+        renderPosterCanvas();
+      };
+    });
+
+    $("posterBgInput").onchange = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => {
+        customPosterImg = img;
+        renderPosterCanvas();
+        URL.revokeObjectURL(img.src);
+      };
+      img.src = URL.createObjectURL(file);
+    };
+
+    function openPoster(ride) {
+      posterRide = ride;
+      renderPosterCanvas();
+      $("posterDialog").showModal();
+    }
+
+    $("downloadPosterBtn").onclick = () => {
+      const link = document.createElement("a");
+      link.download = "cycling-poster.png";
+      link.href = $("posterCanvas").toDataURL("image/png");
+      link.click();
+    };
+
+    function exportGpx(ride) {
+      const gpx = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="CyclingLauncherWeb">\n  <trk><name>${ride.title}</name><trkseg>\n    <trkpt lat="31.2304" lon="121.4737"><ele>12</ele></trkpt>\n    <trkpt lat="31.2350" lon="121.4810"><ele>16</ele></trkpt>\n  </trkseg></trk>\n</gpx>`;
+      const blob = new Blob([gpx], { type: "application/gpx+xml" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ride-${ride.id}.gpx`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("已导出 GPX 轨迹文件");
+    }
+  </script>
+</body>
+</html>
