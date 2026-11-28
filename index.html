@@ -1833,13 +1833,19 @@
           <div class="app-icon" style="background:${app.color}">${app.svg}</div>
           <span class="app-label">${app.label}</span>
         `;
+        const pipApps = new Set(["Google Maps", "Komoot", "Strava", "高德地图"]);
         div.addEventListener("click", () => {
-          if (!rideState.pipOn) {
-            rideState.pipOn = true;
-            $("floatingPip").classList.remove("hidden");
-            $("pipBtn").classList.add("active");
+          if (pipApps.has(app.label)) {
+            if (!rideState.pipOn) {
+              rideState.pipOn = true;
+              $("floatingPip").classList.remove("hidden");
+              $("pipBtn").classList.add("active");
+              if (typeof syncToolWidgets === "function") syncToolWidgets();
+            }
+            showToast(`已拉起 ${app.label}，并开启骑行悬浮窗`);
+          } else {
+            showToast(`已打开 ${app.label}`);
           }
-          showToast(`已拉起 ${app.label}，并开启骑行悬浮窗`);
         });
         grid.appendChild(div);
       });
