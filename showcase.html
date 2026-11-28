@@ -587,7 +587,6 @@
         <a href="#app-poster">分享海报</a>
         <a href="#f2">小部件</a>
         <a href="#f3">雨盾模式</a>
-        <a href="#challenges">开发难点</a>
         <a href="#pricing">API 费用</a>
       </div>
       <a class="nav-cta" href="index.html">体验 1:1 交互原型 →</a>
@@ -604,7 +603,6 @@
     <a href="#f2" title="小部件联动"></a>
     <a href="#f3" title="雨盾防误触"></a>
     <a href="#f4" title="双闪与警报"></a>
-    <a href="#challenges" title="开发难点"></a>
     <a href="#pricing" title="API 费用"></a>
   </aside>
 
@@ -1180,56 +1178,6 @@
       </div>
     </div>
   </section>
-
-
-  <!-- Slide 6: Development Challenges -->
-  <section class="slide" id="challenges">
-    <div class="slide-inner">
-      <div class="section-head">
-        <div class="eyebrow">Engineering Deep Dive</div>
-        <h2>核心开发难点与技术方案</h2>
-      </div>
-
-      <div class="grid-2">
-        <div class="info-card">
-          <div class="info-card-head">
-            <h3>1. 防误触雨盾模式底层事件拦截与实体键唤醒</h3>
-            <span class="level-pill">高难度 · 系统级</span>
-          </div>
-          <p>普通 App 的透明 View 无法屏蔽系统下拉通知栏、手势导航条及电源/音量误触；且屏幕屏蔽后必须保证物理侧键在锁屏或任意界面均能稳定接收长按事件。</p>
-          <div class="solution-box"><strong>解决方案：</strong>需要 Android 系统级权限（或 ROM 定制 `WindowManager` 顶级悬浮窗 + `InputFilter`），并在 `PhoneWindowManager` 中注册物理侧键 `KeyEvent` 长按 1 秒广播。</div>
-        </div>
-
-        <div class="info-card">
-          <div class="info-card-head">
-            <h3>2. 骑行专属桌面接管与多应用悬浮窗保活</h3>
-            <span class="level-pill">高难度 · 架构级</span>
-          </div>
-          <p>进入骑行模式后需临时替换系统默认 Launcher，退出时无感还原；同时在跳转 Google Maps / Komoot / Strava 时，码表悬浮窗必须在后台限制下保持毫秒级刷新。</p>
-          <div class="solution-box"><strong>解决方案：</strong>采用 `RoleManager` / 默认桌面动态切换或全屏沉浸 Activity + `ForegroundService`（`location` 类型）保活，结合 `SYSTEM_ALERT_WINDOW` 悬浮窗局部重绘。</div>
-        </div>
-
-        <div class="info-card">
-          <div class="info-card-head">
-            <h3>3. 后置露营灯 / 闪光灯高频双闪与驻车误报过滤</h3>
-            <span class="level-pill mid">中等 · 硬件调度</span>
-          </div>
-          <p>不同硬件平台的 `Camera2` Torch 接口对高频开关（110ms 级）存在响应延迟或发热降频；驻车警报需要区分「路人轻碰/风吹」与「真实搬动车辆」。</p>
-          <div class="solution-box"><strong>解决方案：</strong>露营灯走专用 Sysfs/HAL 节点控制避免占用相机通道；驻车警报引入三轴加速度积分阈值 + 持续时间窗口滤波降低误报率。</div>
-        </div>
-
-        <div class="info-card">
-          <div class="info-card-head">
-            <h3>4. 复杂环境 GNSS 轨迹漂移与高清海报 OOM 防护</h3>
-            <span class="level-pill mid">中等 · 算法与图形</span>
-          </div>
-          <p>城市峡谷或林荫道骑行时 GPS 易出现瞬间跳点导致最高速度虚高；用户上传 1200 万像素原图生成水印海报时极易触发移动端内存溢出（OOM）。</p>
-          <div class="solution-box"><strong>解决方案：</strong>接入双频 GNSS 精度因子（HDOP）过滤 + 卡尔曼滤波平滑速度；海报合成前先通过 `inSampleSize` 采样压缩底图至目标分辨率再离屏渲染。</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
 
   <!-- Slide 7: API Costs -->
   <section class="slide" id="pricing">
